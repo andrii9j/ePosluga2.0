@@ -14,7 +14,7 @@
       --border: #E2E8F0;
       --card-border: #E2E8F0;
       --foreground: #0F172A;
-      --muted-foreground: #64748B;
+      --muted-foreground: #526075;
       --primary: #1D4ED8;
       --primary-foreground: #FFFFFF;
     }
@@ -28,16 +28,18 @@
       --ep-border-strong: #CBD5E1;
       --ep-text: #0F172A;
       --ep-text-sec: #475569;
-      --ep-text-muted: #64748B;
+      --ep-text-muted: #526075;
       --ep-primary: #1D4ED8;
+      --ep-primary-fill: #1D4ED8;
       --ep-primary-soft: #EFF6FF;
       --ep-accent: #B45309;
       --ep-accent-fill: #D97706;
       --ep-accent-soft: #FFFBEB;
       --ep-verified: #047857;
-      --ep-verified-fill: #059669;
+      --ep-verified-fill: #047857;
       --ep-verified-soft: #ECFDF5;
-      --ep-danger: #DC2626;
+      --ep-danger: #B91C1C;
+      --ep-danger-fill: #B91C1C;
       --ep-danger-soft: #FEF2F2;
       --ep-info: #0369A1;
       --ep-info-soft: #E0F2FE;
@@ -55,15 +57,17 @@
       --ep-text: #F8FAFC;
       --ep-text-sec: #CBD5E1;
       --ep-text-muted: #94A3B8;
-      --ep-primary: #3B82F6;
+      --ep-primary: #60A5FA;
+      --ep-primary-fill: #2563EB;
       --ep-primary-soft: #172554;
       --ep-accent: #FBBF24;
       --ep-accent-fill: #F59E0B;
       --ep-accent-soft: #451A03;
       --ep-verified: #34D399;
-      --ep-verified-fill: #10B981;
+      --ep-verified-fill: #047857;
       --ep-verified-soft: #064E3B;
       --ep-danger: #F87171;
+      --ep-danger-fill: #DC2626;
       --ep-danger-soft: #450A0A;
       --ep-info: #38BDF8;
       --ep-info-soft: #082F49;
@@ -90,13 +94,15 @@
       border: 1px solid var(--ep-border);
       color: var(--ep-text);
       border-radius: 12px;
+      min-height: 44px;
     }
 
     .ep-btn-primary {
-      background: var(--ep-primary);
+      background: var(--ep-primary-fill);
       color: #FFFFFF;
       border-radius: 12px;
-      min-height: 44px;
+      min-height: 48px;
+      font-size: 14px;
       font-weight: 600;
       transition: opacity 0.15s;
     }
@@ -108,16 +114,38 @@
       color: var(--ep-text);
       border: 1px solid var(--ep-border);
       border-radius: 12px;
-      min-height: 44px;
+      min-height: 48px;
+      font-size: 14px;
       font-weight: 600;
     }
 
     .ep-btn-danger {
-      background: var(--ep-danger);
+      background: var(--ep-danger-fill);
       color: #FFFFFF;
       border-radius: 12px;
-      min-height: 44px;
+      min-height: 48px;
+      font-size: 14px;
       font-weight: 600;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .ep-device button:focus-visible,
+    .ep-device a:focus-visible,
+    .ep-device input:focus-visible,
+    .ep-device select:focus-visible,
+    .ep-device textarea:focus-visible,
+    .ep-device [tabindex]:focus-visible {
+      outline: 2px solid var(--ep-primary);
+      outline-offset: 2px;
     }
 
     .ep-skeleton {
@@ -129,6 +157,19 @@
     @keyframes epShimmer {
       0% { background-position: 200% 0; }
       100% { background-position: -200% 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ep-skeleton {
+        animation: none;
+        background: var(--ep-subtle);
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
 
     .phone-frame {
@@ -379,9 +420,9 @@
     }
 
     function mobileHeader(title, backTo = null, rightHtml = '') {
-      return `<div class="px-4 py-3 flex items-center justify-between gap-2 border-b shrink-0" style="background:var(--ep-surface);border-color:var(--ep-border)">
-        <div class="flex items-center gap-2 min-w-0">
-          ${backTo ? `<button onclick="navigateTo('${backTo}')" class="w-9 h-9 -ml-2 rounded-full flex items-center justify-center" style="color:var(--ep-text)" aria-label="Назад">${ico('back', 20)}</button>` : ''}
+      return `<div class="px-4 py-2.5 flex items-center justify-between gap-2 border-b shrink-0" style="background:var(--ep-surface);border-color:var(--ep-border)">
+        <div class="flex items-center gap-1.5 min-w-0">
+          ${backTo ? `<button onclick="navigateTo('${backTo}')" class="w-11 h-11 -ml-2 rounded-full flex items-center justify-center shrink-0" style="color:var(--ep-text)" aria-label="Назад">${ico('back', 20)}</button>` : ''}
           <div class="font-bold text-[16px] truncate">${title}</div>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">${rightHtml}</div>
@@ -404,15 +445,15 @@
         { id: 'P-08', label: 'Кабінет', icon: 'user' }
       ];
       const tabs = mode === 'specialist' ? specTabs : clientTabs;
-      return `<div class="grid grid-cols-5 border-t px-1 py-1.5 shrink-0" style="background:var(--ep-surface);border-color:var(--ep-border)">
+      return `<div class="grid grid-cols-5 border-t px-1 py-1 shrink-0" style="background:var(--ep-surface);border-color:var(--ep-border)">
         ${tabs.map(t => {
           const active = t.id === activeId;
           const color = active ? 'var(--ep-primary)' : 'var(--ep-text-muted)';
           const a11y = t.ariaLabel ? ` aria-label="${t.ariaLabel}" title="${t.ariaLabel}"` : '';
-          return `<button onclick="navigateTo('${t.id}')"${a11y} class="relative flex flex-col items-center justify-center py-1 rounded-xl gap-0.5" style="color:${color}">
-            ${t.primary ? `<div class="w-9 h-9 -mt-2 rounded-full flex items-center justify-center text-white shadow" style="background:var(--ep-primary)">${ico('plus', 18)}</div>` : ico(t.icon, 19)}
+          return `<button onclick="navigateTo('${t.id}')"${a11y} class="relative min-h-[48px] flex flex-col items-center justify-center py-1 rounded-xl gap-0.5" style="color:${color}">
+            ${t.primary ? `<div class="w-9 h-9 -mt-2 rounded-full flex items-center justify-center text-white shadow" style="background:var(--ep-primary-fill)">${ico('plus', 18)}</div>` : ico(t.icon, 19)}
             <span class="text-xs font-semibold leading-none mt-0.5">${t.label}</span>
-            ${t.badge ? `<span class="absolute top-0.5 right-2 min-w-[16px] h-4 px-1 rounded-full text-xs font-bold text-white flex items-center justify-center" style="background:var(--ep-danger)">${t.badge}</span>` : ''}
+            ${t.badge ? `<span class="absolute top-0.5 right-2 min-w-[16px] h-4 px-1 rounded-full text-xs font-bold text-white flex items-center justify-center" style="background:var(--ep-danger-fill)">${t.badge}</span>` : ''}
           </button>`;
         }).join('')}
       </div>`;
@@ -444,8 +485,8 @@
       return `<div class="p-6 flex flex-col items-center justify-center text-center my-auto space-y-3 min-h-[420px]">
         <div class="w-16 h-16 rounded-2xl flex items-center justify-center" style="background:var(--ep-primary-soft);color:var(--ep-primary)">${ico('search', 28)}</div>
         <div class="text-base font-bold">${title}</div>
-        <p class="text-xs leading-relaxed max-w-[260px]" style="color:var(--ep-text-sec)">${subtitle}</p>
-        ${ctaLabel ? `<button onclick="navigateTo('${ctaNav || 'C-01'}')" class="ep-btn-primary px-5 text-xs">${ctaLabel}</button>` : ''}
+        <p class="text-sm leading-relaxed max-w-[280px]" style="color:var(--ep-text-sec)">${subtitle}</p>
+        ${ctaLabel ? `<button onclick="navigateTo('${ctaNav || 'C-01'}')" class="ep-btn-primary px-5 text-sm">${ctaLabel}</button>` : ''}
       </div>`;
     }
 
@@ -453,8 +494,8 @@
       return `<div class="p-6 flex flex-col items-center justify-center text-center my-auto space-y-3 min-h-[420px]">
         <div class="w-14 h-14 rounded-2xl flex items-center justify-center" style="background:var(--ep-danger-soft);color:var(--ep-danger)">${ico('alert', 26)}</div>
         <div class="font-mono text-xs font-bold px-2.5 py-1 rounded-md" style="background:var(--ep-danger-soft);color:var(--ep-danger)">${code}</div>
-        <p class="text-xs leading-relaxed max-w-[270px]" style="color:var(--ep-text-sec)">${msg}</p>
-        <button onclick="setUiState('default')" class="ep-btn-primary px-5 text-xs">Спробувати ще раз</button>
+        <p class="text-sm leading-relaxed max-w-[290px]" style="color:var(--ep-text-sec)">${msg}</p>
+        <button onclick="setUiState('default')" class="ep-btn-primary px-5 text-sm">Спробувати ще раз</button>
       </div>`;
     }
 
@@ -466,7 +507,7 @@
           <div class="flex-1 min-w-0">
             <div class="flex items-center justify-between gap-1">
               <div class="font-bold text-sm truncate">${sp.name}</div>
-              <button onclick="event.stopPropagation();toggleFav('${sp.id}')" class="p-1" style="color:${fav ? 'var(--ep-danger)' : 'var(--ep-text-muted)'}" aria-label="Обране">${ico('heart', 16)}</button>
+              <button onclick="event.stopPropagation();toggleFav('${sp.id}')" class="w-11 h-11 -mr-2 -my-2 rounded-full flex items-center justify-center shrink-0" style="color:${fav ? 'var(--ep-danger)' : 'var(--ep-text-muted)'}" aria-label="Обране">${ico('heart', 17)}</button>
             </div>
             <div class="text-xs truncate" style="color:var(--ep-text-sec)">${sp.cat}</div>
             <div class="flex flex-wrap items-center gap-1.5 mt-1.5">
@@ -484,6 +525,11 @@
       </div>`;
     }
 
+    function formatOffsetDate(daysOffset) {
+      const d = new Date(Date.now() + daysOffset * 86400000);
+      return String(d.getDate()).padStart(2, '0') + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + d.getFullYear();
+    }
+
     function adminShell(activeId, title, bodyHtml) {
       const nav = [
         { id: 'A-02', label: 'Дашборд і квоти' },
@@ -499,7 +545,7 @@
       return `<div class="ep-device admin-frame" data-app-theme="${APP.appTheme}">
         <div class="px-4 py-3 border-b flex flex-wrap items-center justify-between gap-2" style="background:var(--ep-surface);border-color:var(--ep-border)">
           <div class="flex items-center gap-2.5">
-            <span class="w-7 h-7 rounded-lg text-white font-bold text-xs flex items-center justify-center" style="background:var(--ep-primary)">eP</span>
+            <span class="w-7 h-7 rounded-lg text-white font-bold text-xs flex items-center justify-center" style="background:var(--ep-primary-fill)">eP</span>
             <span class="font-bold text-sm">admin.eposluga.ua</span>
             ${pill('super_admin · AAL2 MFA', 'verified', 'lock')}
           </div>
@@ -540,15 +586,15 @@
           const dis = st === 'offline' ? 'disabled' : '';
           return `<div class="p-5 flex-1 flex flex-col justify-between">
             <div class="pt-6 space-y-4">
-              <div class="w-14 h-14 rounded-2xl text-white font-bold text-2xl flex items-center justify-center shadow" style="background:var(--ep-primary)">eP</div>
+              <div class="w-14 h-14 rounded-2xl text-white font-bold text-2xl flex items-center justify-center shadow" style="background:var(--ep-primary-fill)">eP</div>
               <div class="space-y-1.5">
                 <h2 class="text-2xl font-bold leading-tight">ePosluga2.0</h2>
                 <p class="text-sm leading-relaxed" style="color:var(--ep-text-sec)">Універсальний маркетплейс перевірених послуг по всій Україні.</p>
               </div>
-              ${st === 'edge' ? `<div class="p-3 rounded-xl text-xs space-y-1" style="background:var(--ep-danger-soft);color:var(--ep-danger)">
-                <div class="font-bold flex items-center gap-1.5">${ico('alert', 14)} Обліковий запис заблоковано</div>
+              ${st === 'edge' ? `<div class="p-3 rounded-xl text-sm space-y-1" style="background:var(--ep-danger-soft);color:var(--ep-danger)">
+                <div class="font-bold flex items-center gap-1.5">${ico('alert', 15)} Обліковий запис заблоковано</div>
                 <div>Причина: порушення Правил (фейкові відгуки). Оскарження: support@eposluga.ua</div>
-              </div>` : `<div class="space-y-2 pt-2 text-xs">
+              </div>` : `<div class="space-y-2 pt-2 text-sm">
                 <div class="ep-card p-3 flex items-center gap-2.5">${pill('1', 'primary')} <span>Обирайте майстра в каталозі або створюйте тендер</span></div>
                 <div class="ep-card p-3 flex items-center gap-2.5">${pill('2', 'verified')} <span>Відкриті контакти майстрів та чесні відгуки</span></div>
                 <div class="ep-card p-3 flex items-center gap-2.5">${pill('3', 'accent')} <span>Один акаунт для Замовника й Виконавця</span></div>
@@ -557,8 +603,8 @@
             <div class="space-y-2.5 pb-4">
               <button ${dis} onclick="navigateTo('S-02')" class="ep-btn-primary w-full text-sm flex items-center justify-center gap-2">${ico('phone', 16)} Увійти за номером +380</button>
               <button ${dis} onclick="navigateTo('S-03')" class="ep-btn-secondary w-full text-sm">Продовжити з Google</button>
-              <button ${dis} onclick="navigateTo('S-03')" class="w-full min-h-[44px] rounded-xl font-semibold text-sm bg-[#0F172A] text-white">Увійти через Apple</button>
-              <button onclick="navigateTo('C-01')" class="w-full py-2 text-xs font-semibold" style="color:var(--ep-primary)">Переглянути каталог без входу →</button>
+              <button ${dis} onclick="navigateTo('S-03')" class="w-full min-h-[48px] rounded-xl font-semibold text-sm bg-[#0F172A] text-white border" style="border-color:var(--ep-border-strong)">Увійти через Apple</button>
+              <button onclick="navigateTo('C-01')" class="w-full min-h-[44px] py-2 text-sm font-semibold" style="color:var(--ep-primary)">Переглянути каталог без входу →</button>
             </div>
           </div>`;
         }
@@ -569,7 +615,7 @@
         apis: ['signInWithOtp', 'auth-send-sms-hook (+380, rate_limit_sms_sent=200/h)'],
         events: ['auth_completed(method="phone_ua")'],
         wcag: ['SMS AutoFill oneTimeCode', 'accessibilityLiveRegion для таймера 60 с і помилок'],
-        edgeNote: 'Номер у 30-денному deleted_phone_cooldowns після видалення акаунту або іноземний номер',
+        edgeNote: 'Номер у 30-денному deleted_phone_cooldowns після видалення акаунту (динамічна дата cooldown_until) або іноземний номер',
         render(st) {
           if (st === 'loading') return genericLoading('Надсилання OTP через український SMS-шлюз...');
           if (st === 'error') return genericError('ERR_INVALID_UA_PHONE', 'SMS-вхід доступний лише для українських номерів +380. Якщо ви за кордоном — увійдіть через Google або Apple.');
@@ -579,7 +625,7 @@
           <div class="p-4 flex-1 space-y-4">
             <div class="space-y-1">
               <div class="text-base font-bold">Введіть номер телефону</div>
-              <p class="text-xs" style="color:var(--ep-text-sec)">Лише українські номери +380 (захист SMS-бюджету). За кордоном — Google / Apple.</p>
+              <p class="text-sm leading-relaxed" style="color:var(--ep-text-sec)">Лише українські номери +380 (захист SMS-бюджету). За кордоном — Google / Apple.</p>
             </div>
             <div class="space-y-1.5">
               <label class="text-xs font-semibold">Номер телефону</label>
@@ -588,9 +634,9 @@
                 <input value="${APP.phoneInput}" oninput="APP.phoneInput=this.value" class="flex-1 bg-transparent text-sm font-mono outline-none" placeholder="67 123 45 67" />
               </div>
             </div>
-            ${st === 'edge' ? `<div class="p-3 rounded-xl text-xs space-y-1" style="background:var(--ep-danger-soft);color:var(--ep-danger)">
-              <div class="font-bold">ERR_PHONE_COOLDOWN_ACTIVE</div>
-              <div>Цей номер нещодавно видалено. Повторна SMS-реєстрація можлива після 31.01.2027 (30-денний захист).</div>
+            ${st === 'edge' ? `<div class="p-3 rounded-xl text-sm space-y-1" style="background:var(--ep-danger-soft);color:var(--ep-danger)">
+              <div class="font-bold text-xs font-mono">ERR_PHONE_COOLDOWN_ACTIVE</div>
+              <div>Цей номер нещодавно видалено. Повторна SMS-реєстрація можлива після <b>${formatOffsetDate(30)}</b> (30-денний захист; у проді дата приходить динамічно з <code>cooldown_until</code>).</div>
             </div>` : ''}
             ${APP.otpSent ? `<div class="ep-card p-3.5 space-y-3">
               <div class="flex items-center justify-between text-xs"><span class="font-semibold">Код із SMS (6 цифр)</span><span class="font-mono" style="color:var(--ep-text-muted)">Повтор через 00:54</span></div>
@@ -617,12 +663,12 @@
           <div class="p-4 flex-1 space-y-4 overflow-y-auto thin-scroll">
             <div class="space-y-1.5">
               <label class="text-xs font-semibold">Ваше ім’я</label>
-              <input value="${st === 'edge' ? 'Олена Шевченко (з Google)' : 'Олена Шевченко'}" class="ep-input w-full h-11 px-3 text-sm" />
+              <input value="${st === 'edge' ? 'Олена Шевченко (з Google)' : 'Олена Шевченко'}" class="ep-input w-full h-12 px-3 text-sm" />
             </div>
             <div class="space-y-1.5">
               <label class="text-xs font-semibold">Ваше місто (довідник КАТОТТГ)</label>
-              <div class="flex flex-wrap gap-1.5">
-                ${['Київ','Львів','Дніпро','Одеса','Вінниця'].map(c => `<button onclick="APP.city='${c}';renderAll()" class="px-3 py-1.5 rounded-full text-xs font-semibold border" style="${APP.city===c ? 'background:var(--ep-primary);color:#fff;border-color:var(--ep-primary)' : 'background:var(--ep-surface);border-color:var(--ep-border)'}">${c}</button>`).join('')}
+              <div class="flex flex-wrap gap-2">
+                ${['Київ','Львів','Дніпро','Одеса','Вінниця'].map(c => `<button onclick="APP.city='${c}';renderAll()" class="min-h-[44px] px-3.5 py-2 rounded-full text-sm font-semibold border" style="${APP.city===c ? 'background:var(--ep-primary-fill);color:#fff;border-color:var(--ep-primary-fill)' : 'background:var(--ep-surface);border-color:var(--ep-border)'}">${c}</button>`).join('')}
               </div>
             </div>
             <div class="space-y-2">
@@ -769,10 +815,10 @@
                 <div class="text-xs font-semibold" style="color:var(--ep-primary)">Заміна змішувача · В роботі</div>
                 <div class="text-xs truncate" style="color:var(--ep-text-sec)">Супер, підходить! Точна адреса вже відкрилася...</div>
               </div>
-              <span class="w-5 h-5 rounded-full text-xs font-bold text-white flex items-center justify-center" style="background:var(--ep-primary)">2</span>
+              <span class="w-5 h-5 rounded-full text-xs font-bold text-white flex items-center justify-center" style="background:var(--ep-primary-fill)">2</span>
             </button>
             <button onclick="APP.uiState='edge';navigateTo('M-02')" class="ep-card w-full p-3 text-left flex items-center gap-3 opacity-80">
-              ${avatar('ВК', '#64748B', 44)}
+              ${avatar('ВК', '#526075', 44)}
               <div class="flex-1 min-w-0">
                 <div class="flex justify-between items-center gap-1"><span class="font-bold text-sm">Видалений користувач</span>${pill('Тільки читання', 'muted')}</div>
                 <div class="text-xs" style="color:var(--ep-text-muted)">Генеральне прибирання · Завершено</div>
@@ -796,7 +842,7 @@
           if (st === 'error') return genericError('ERR_MESSAGE_VALIDATION', 'Повідомлення містить заборонене зовнішнє фішинг-посилання або перевищує 2000 символів.');
           const readOnly = st === 'edge';
           const dis = st === 'offline' ? 'disabled' : '';
-          return `${mobileHeader(readOnly ? 'Видалений користувач' : 'Максим Коваленко', 'M-01', '<button class="p-1.5" aria-label="Меню">' + ico('dots', 18) + '</button>')}
+          return `${mobileHeader(readOnly ? 'Видалений користувач' : 'Максим Коваленко', 'M-01', '<button class="w-11 h-11 -mr-2 rounded-full flex items-center justify-center" aria-label="Меню">' + ico('dots', 18) + '</button>')}
           <div class="px-4 py-2 text-xs flex items-center justify-between border-b shrink-0" style="background:var(--ep-subtle);border-color:var(--ep-border)">
             <span class="font-semibold truncate">Заміна змішувача · 950 ₴</span>
             <button onclick="navigateTo('C-09')" class="font-semibold shrink-0" style="color:var(--ep-primary)">До замовлення →</button>
@@ -804,19 +850,19 @@
           <div class="flex-1 p-3.5 overflow-y-auto thin-scroll space-y-2.5">
             <div class="text-center text-xs" style="color:var(--ep-text-muted)">Приватний канал Realtime Broadcast · сьогодні</div>
             ${APP.chatMessages.map(m => `<div class="flex ${m.from==='client' ? 'justify-end' : 'justify-start'}">
-              <div class="max-w-[82%] px-3.5 py-2.5 rounded-2xl text-xs leading-relaxed" style="${m.from==='client' ? 'background:var(--ep-primary);color:#fff;border-bottom-right-radius:4px' : 'background:var(--ep-surface);border:1px solid var(--ep-border);border-bottom-left-radius:4px'}">
+              <div class="max-w-[82%] px-3.5 py-2.5 rounded-2xl text-sm leading-relaxed" style="${m.from==='client' ? 'background:var(--ep-primary-fill);color:#fff;border-bottom-right-radius:4px' : 'background:var(--ep-surface);border:1px solid var(--ep-border);border-bottom-left-radius:4px'}">
                 <div>${m.body}</div>
-                <div class="text-xs mt-1 opacity-75 text-right">${m.time}</div>
+                <div class="text-xs mt-1 opacity-80 text-right">${m.time}</div>
               </div>
             </div>`).join('')}
             ${!readOnly && st !== 'offline' ? `<div class="text-xs italic" style="color:var(--ep-text-muted)">Максим друкує... (Presence TTL 10с)</div>` : ''}
           </div>
-          ${readOnly ? `<div class="p-3.5 text-xs text-center font-semibold border-t" style="background:var(--ep-soft-bg);color:var(--ep-soft-text);border-color:var(--ep-border)">
+          ${readOnly ? `<div class="p-3.5 text-sm text-center font-semibold border-t" style="background:var(--ep-soft-bg);color:var(--ep-soft-text);border-color:var(--ep-border)">
             Співрозмовник видалив акаунт. Надсилання нових повідомлень недоступне.
           </div>` : `<form onsubmit="event.preventDefault();sendDemoMsg(this)" class="p-2.5 border-t flex items-center gap-2 shrink-0" style="background:var(--ep-surface);border-color:var(--ep-border)">
-            <button type="button" ${dis} class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0" style="background:var(--ep-subtle);color:var(--ep-text-sec)" title="Фото ≤ 300 KB">${ico('camera', 18)}</button>
-            <input name="msg" ${dis} placeholder="${st==='offline' ? 'Недоступно оффлайн' : 'Повідомлення (до 2000 симв.)...'}" class="ep-input flex-1 h-10 px-3 text-xs" />
-            <button type="submit" ${dis} class="w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0" style="background:var(--ep-primary)">${ico('send', 16)}</button>
+            <button type="button" ${dis} class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style="background:var(--ep-subtle);color:var(--ep-text-sec)" aria-label="Додати фото" title="Фото ≤ 300 KB">${ico('camera', 18)}</button>
+            <input name="msg" ${dis} placeholder="${st==='offline' ? 'Недоступно оффлайн' : 'Повідомлення (до 2000 симв.)...'}" class="ep-input flex-1 h-11 px-3 text-sm" />
+            <button type="submit" ${dis} class="w-11 h-11 rounded-xl flex items-center justify-center text-white shrink-0" style="background:var(--ep-primary-fill)" aria-label="Надіслати">${ico('send', 16)}</button>
           </form>`}`;
         }
       },
@@ -827,34 +873,52 @@
         title: 'Головна Замовника', route: '/(client)/home', deepLink: 'eposluga://client/home',
         apis: ['categories', 'search_specialists (SECURITY DEFINER)', 'ua_settlements'],
         events: ['specialist_search_executed'],
-        wcag: ['accessibilityRole="header" на секціях', 'Мінімум 44pt touch target'],
-        edgeNote: 'Малий населений пункт без майстрів → банер створення тендера або розширення на область/онлайн',
+        wcag: ['accessibilityRole="header" на секціях', 'Універсальні touch targets ≥ 44–48px', 'Empty state як онбординг вибору міста'],
+        edgeNote: 'Малий населений пункт без майстрів → банер створення тендера або розширення на область/онлайн; у стані Empty — гостьовий вибір міста КАТОТТГ',
         render(st) {
           if (st === 'loading') return genericLoading('Завантаження каталогу послуг...');
           if (st === 'error') return genericError('ERR_NETWORK', 'Не вдалося завантажити головну сторінку. Перевірте інтернет.');
-          if (st === 'empty') return `${mobileHeader('ePosluga2.0')}${genericEmpty('У вашому місті поки немає майстрів', 'Створіть тендерну заявку або перегляньте онлайн-фахівців по всій Україні.', 'Створити тендер', 'C-06')}${tabBar('client','C-01')}`;
-          return `<div class="px-4 py-3 flex items-center justify-between border-b shrink-0" style="background:var(--ep-surface);border-color:var(--ep-border)">
-            <button onclick="navigateTo('C-03')" class="flex items-center gap-1.5 font-bold text-sm" style="color:var(--ep-primary)">${ico('map', 16)} ${st==='edge' ? 'Сміла (Черкаська обл.)' : APP.city} ▾</button>
+          if (st === 'empty') return `${mobileHeader('ePosluga2.0')}
+            <div class="flex-1 overflow-y-auto thin-scroll p-5 flex flex-col justify-center space-y-5">
+              <div class="text-center space-y-2">
+                <div class="w-16 h-16 mx-auto rounded-2xl flex items-center justify-center" style="background:var(--ep-primary-soft);color:var(--ep-primary)">${ico('map', 28)}</div>
+                <h3 class="text-lg font-bold">Оберіть місто, щоб побачити майстрів поруч</h3>
+                <p class="text-sm leading-relaxed" style="color:var(--ep-text-sec)">Ви увійшли без вибору населеного пункту. Вкажіть місто з довідника КАТОТТГ або перегляньте онлайн-фахівців по всій Україні.</p>
+              </div>
+              <div class="space-y-2">
+                <div class="text-xs font-semibold uppercase" style="color:var(--ep-text-muted)">Популярні міста</div>
+                <div class="flex flex-wrap gap-2">
+                  ${['Київ','Львів','Дніпро','Одеса','Вінниця'].map(c => `<button onclick="APP.city='${c}';setUiState('default')" class="min-h-[44px] px-4 py-2 rounded-full text-sm font-semibold border" style="background:var(--ep-surface);border-color:var(--ep-border-strong);color:var(--ep-text)">${c}</button>`).join('')}
+                </div>
+              </div>
+              <div class="space-y-2.5 pt-1">
+                <button onclick="APP.searchChip='online';navigateTo('C-03')" class="ep-btn-primary w-full text-sm">Переглянути онлайн-фахівців</button>
+                <button onclick="navigateTo('C-06')" class="ep-btn-secondary w-full text-sm">Створити тендер без пошуку</button>
+              </div>
+            </div>
+            ${tabBar('client','C-01')}`;
+          return `<div class="px-4 py-2.5 flex items-center justify-between border-b shrink-0" style="background:var(--ep-surface);border-color:var(--ep-border)">
+            <button onclick="navigateTo('C-03')" class="min-h-[44px] flex items-center gap-1.5 font-bold text-sm" style="color:var(--ep-primary)">${ico('map', 16)} ${st==='edge' ? 'Сміла (Черкаська обл.)' : APP.city} ▾</button>
             <div class="flex items-center gap-2">
-              <button onclick="navigateTo('C-04')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1" style="background:var(--ep-primary-soft);color:var(--ep-primary)">${ico('map', 13)} Карта</button>
-              <button onclick="navigateTo('S-04')" class="relative p-1.5">${ico('bell', 19)}<span class="w-2 h-2 rounded-full absolute top-1 right-1" style="background:var(--ep-danger)"></span></button>
+              <button onclick="navigateTo('C-04')" class="min-h-[44px] px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1" style="background:var(--ep-primary-soft);color:var(--ep-primary)">${ico('map', 13)} Карта</button>
+              <button onclick="navigateTo('S-04')" class="relative w-11 h-11 rounded-full flex items-center justify-center" aria-label="Сповіщення">${ico('bell', 19)}<span class="w-2.5 h-2.5 rounded-full absolute top-2 right-2" style="background:var(--ep-danger-fill)"></span></button>
             </div>
           </div>
           <div class="flex-1 overflow-y-auto thin-scroll p-4 space-y-4">
-            <button onclick="navigateTo('C-03')" class="ep-input w-full h-11 px-3.5 flex items-center gap-2 text-xs text-left" style="color:var(--ep-text-muted)">${ico('search', 16)} Яка послуга вам потрібна? (сантехнік, клінінг...)</button>
+            <button onclick="navigateTo('C-03')" class="ep-input w-full h-12 px-3.5 flex items-center gap-2 text-sm text-left" style="color:var(--ep-text-muted)">${ico('search', 16)} Яка послуга вам потрібна?</button>
             <div class="rounded-2xl p-4 text-white flex items-center justify-between gap-3" style="background:linear-gradient(135deg,#1D4ED8,#1E40AF)">
               <div class="space-y-1">
                 <div class="font-bold text-sm">Отримайте 3–5 цін від майстрів</div>
-                <div class="text-xs opacity-90">Створіть тендер за 1 хв — ваш телефон прихований до вибору</div>
+                <div class="text-xs opacity-95">Створіть тендер за 1 хв — ваш телефон прихований до вибору</div>
               </div>
-              <button onclick="navigateTo('C-06')" class="px-3 py-2 rounded-xl text-xs font-bold bg-white text-[#1D4ED8] shrink-0">Тендер</button>
+              <button onclick="navigateTo('C-06')" class="min-h-[44px] px-3.5 py-2 rounded-xl text-sm font-bold bg-white text-[#1D4ED8] shrink-0">Тендер</button>
             </div>
-            ${st === 'edge' ? `<div class="p-3 rounded-xl text-xs" style="background:var(--ep-accent-soft);color:var(--ep-accent)">У м. Сміла мало майстрів. Показано пропозиції з Черкаської області та Онлайн.</div>` : ''}
+            ${st === 'edge' ? `<div class="p-3 rounded-xl text-sm" style="background:var(--ep-accent-soft);color:var(--ep-accent)">У м. Сміла мало майстрів. Показано пропозиції з Черкаської області та Онлайн.</div>` : ''}
             <div class="space-y-2">
               <div class="flex justify-between items-center"><span class="font-bold text-sm">10 категорій послуг</span><button onclick="navigateTo('C-02')" class="text-xs font-semibold" style="color:var(--ep-primary)">Усі →</button></div>
               <div class="grid grid-cols-2 gap-2">
                 ${CATEGORIES_10.slice(0, 6).map(c => `<button onclick="navigateTo('C-02')" class="ep-card p-3 text-left space-y-1">
-                  <div class="font-semibold text-xs leading-snug">${c.name}</div>
+                  <div class="font-semibold text-sm leading-snug">${c.name}</div>
                   <div class="text-xs" style="color:var(--ep-text-muted)">${c.count} майстрів</div>
                 </button>`).join('')}
               </div>
@@ -908,16 +972,16 @@
           if (st === 'empty') return `${mobileHeader('Пошук майстрів', 'C-01')}${genericEmpty('Майстрів не знайдено', 'Розширте радіус до 50 км, скиньте фільтри або опублікуйте тендер.', 'Створити тендер', 'C-06')}`;
           if (st === 'error') return genericError('ERR_SEARCH_TIMEOUT', 'Запит пошуку перевищив ліміт часу. Спробуйте звузити критерії.');
           const chips = [['all','Усі'],['verified','Перевірений'],['online','Онлайн'],['at_client','Виїзд'],['45','4.5+']];
-          return `${mobileHeader('Пошук майстрів', 'C-01', '<button onclick="navigateTo(\'C-04\')" class="text-xs font-semibold" style="color:var(--ep-primary)">На карті</button>')}
+          return `${mobileHeader('Пошук майстрів', 'C-01', '<button onclick="navigateTo(\'C-04\')" class="min-h-[44px] px-2 text-xs font-semibold" style="color:var(--ep-primary)">На карті</button>')}
           <div class="p-3 border-b space-y-2 shrink-0" style="background:var(--ep-surface);border-color:var(--ep-border)">
-            <input value="сантехнік" class="ep-input w-full h-10 px-3 text-xs" placeholder="Пошук за послугою або іменем..." />
+            <input value="сантехнік" class="ep-input w-full h-11 px-3 text-sm" placeholder="Пошук за послугою або іменем..." />
             <div class="flex gap-1.5 overflow-x-auto thin-scroll pb-0.5">
-              ${chips.map(([k,l]) => `<button onclick="APP.searchChip='${k}';renderAll()" class="px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap border" style="${APP.searchChip===k ? 'background:var(--ep-primary);color:#fff;border-color:var(--ep-primary)' : 'background:var(--ep-subtle);border-color:var(--ep-border)'}">${l}</button>`).join('')}
+              ${chips.map(([k,l]) => `<button onclick="APP.searchChip='${k}';renderAll()" class="min-h-[36px] px-3 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap border" style="${APP.searchChip===k ? 'background:var(--ep-primary-fill);color:#fff;border-color:var(--ep-primary-fill)' : 'background:var(--ep-subtle);border-color:var(--ep-border)'}">${l}</button>`).join('')}
             </div>
           </div>
           <div class="p-3 flex-1 overflow-y-auto thin-scroll space-y-2.5">
-            <div class="text-xs flex justify-between" style="color:var(--ep-text-muted)"><span>Знайдено 3 майстри · Київ (25 км)</span><span>За рейтингом ▾</span></div>
-            ${st === 'edge' ? `<div class="ep-card p-3.5 border-2 space-y-1.5" style="border-color:var(--ep-primary)"><div class="flex justify-between items-center"><span class="font-bold text-sm">Ваш профіль виконавця</span>${pill('Це ваш профіль', 'primary')}</div><div class="text-xs" style="color:var(--ep-text-sec)">Замовлення у самого себе заблоковано на рівні БД.</div></div>` : ''}
+            <div class="text-xs flex justify-between" style="color:var(--ep-text-muted)"><span>Знайдено 3 майстри · ${APP.city} (25 км)</span><span>За рейтингом ▾</span></div>
+            ${st === 'edge' ? `<div class="ep-card p-3.5 border-2 space-y-1.5" style="border-color:var(--ep-primary)"><div class="flex justify-between items-center"><span class="font-bold text-sm">Ваш профіль виконавця</span>${pill('Це ваш профіль', 'primary')}</div><div class="text-sm" style="color:var(--ep-text-sec)">Замовлення у самого себе заблоковано на рівні БД.</div></div>` : ''}
             ${SPECIALISTS.map(s => specialistCard(s)).join('')}
           </div>`;
         }
@@ -934,7 +998,7 @@
           if (st === 'empty') return `${mobileHeader('Карта поруч', 'C-03')}${genericEmpty('У цій області майстрів немає', 'Віддаліть карту або перейдіть у список із фільтром «Онлайн».', 'До списку', 'C-03')}`;
           if (st === 'error') return genericError('ERR_MAPS_SDK', 'Не вдалося завантажити тайли Google Maps. Скористайтесь текстовим списком.');
           const sp = SPECIALISTS[APP.selectedMapPin] || SPECIALISTS[0];
-          return `${mobileHeader('Карта поруч · ' + APP.city, 'C-03', '<button onclick="navigateTo(\'C-03\')" class="text-xs font-semibold" style="color:var(--ep-primary)">Список</button>')}
+          return `${mobileHeader('Карта поруч · ' + APP.city, 'C-03', '<button onclick="navigateTo(\'C-03\')" class="min-h-[44px] px-2 text-xs font-semibold" style="color:var(--ep-primary)">Список</button>')}
           <div class="flex-1 relative flex flex-col justify-between overflow-hidden" style="background:var(--ep-subtle)">
             <!-- Stylized crisp vector city map -->
             <svg viewBox="0 0 390 520" class="absolute inset-0 w-full h-full opacity-90">
@@ -945,12 +1009,12 @@
               <path d="M0 310 Q200 280 390 330" stroke="${APP.appTheme==='dark' ? '#1E293B' : '#FFFFFF'}" stroke-width="10" fill="none"/>
             </svg>
             <div class="relative z-10 p-3 flex justify-center">
-              <span class="px-3 py-1.5 rounded-full text-xs font-semibold shadow" style="background:var(--ep-surface);border:1px solid var(--ep-border)">${st==='edge' ? 'GPS вимкнено · Центр: Київ (КАТОТТГ)' : 'Шукати в цій області'}</span>
+              <span class="px-3 py-1.5 rounded-full text-xs font-semibold shadow" style="background:var(--ep-surface);border:1px solid var(--ep-border)">${st==='edge' ? 'GPS вимкнено · Центр: ' + APP.city + ' (КАТОТТГ)' : 'Шукати в цій області'}</span>
             </div>
             <!-- Interactive Pins -->
             <div class="relative z-10 flex-1">
-              <button onclick="APP.selectedMapPin=0;renderAll()" class="absolute left-16 top-16 px-2.5 py-1 rounded-full text-xs font-bold shadow-lg" style="${APP.selectedMapPin===0 ? 'background:var(--ep-primary);color:#fff' : 'background:var(--ep-surface)'}">600 ₴ · ★4.9</button>
-              <button onclick="APP.selectedMapPin=1;renderAll()" class="absolute right-12 top-36 px-2.5 py-1 rounded-full text-xs font-bold shadow-lg" style="${APP.selectedMapPin===1 ? 'background:var(--ep-primary);color:#fff' : 'background:var(--ep-surface)'}">1 200 ₴ · ★4.8</button>
+              <button onclick="APP.selectedMapPin=0;renderAll()" class="absolute left-16 top-16 px-3 py-1.5 rounded-full text-xs font-bold shadow-lg" style="${APP.selectedMapPin===0 ? 'background:var(--ep-primary-fill);color:#fff' : 'background:var(--ep-surface)'}">600 ₴ · ★4.9</button>
+              <button onclick="APP.selectedMapPin=1;renderAll()" class="absolute right-12 top-36 px-3 py-1.5 rounded-full text-xs font-bold shadow-lg" style="${APP.selectedMapPin===1 ? 'background:var(--ep-primary-fill);color:#fff' : 'background:var(--ep-surface)'}">1 200 ₴ · ★4.8</button>
               <div class="absolute left-36 top-44 w-10 h-10 rounded-full flex items-center justify-center font-bold text-xs text-white shadow" style="background:var(--ep-verified-fill)">+9</div>
             </div>
             <div class="relative z-10 p-3">
@@ -972,7 +1036,7 @@
           if (st === 'empty') return `${mobileHeader('Профіль майстра', 'C-03')}${genericEmpty('Профіль недоступний', 'Виконавець тимчасово призупинив роботу або видалив акаунт.', 'До пошуку', 'C-03')}`;
           const sp = SPECIALISTS[0];
           const dis = st === 'offline' ? 'disabled' : '';
-          return `${mobileHeader('Профіль майстра', 'C-03', '<button class="p-1.5" title="Поскаржитись / Заблокувати">' + ico('dots', 18) + '</button>')}
+          return `${mobileHeader('Профіль майстра', 'C-03', '<button class="w-11 h-11 -mr-2 rounded-full flex items-center justify-center" aria-label="Меню" title="Поскаржитись / Заблокувати">' + ico('dots', 18) + '</button>')}
           <div class="flex-1 overflow-y-auto thin-scroll p-4 space-y-3.5 relative">
             <div class="flex items-start gap-3">
               ${avatar(sp.initials, sp.color, 56)}
@@ -993,41 +1057,41 @@
             </div>
             <!-- Profile Sub-tabs -->
             <div class="grid grid-cols-3 p-1 rounded-xl text-xs font-semibold" style="background:var(--ep-subtle)">
-              ${[['services','Послуги'],['portfolio','Портфоліо (6)'],['reviews','Відгуки (34)']].map(([k,l]) => `<button onclick="APP.profileTab='${k}';renderAll()" class="py-1.5 rounded-lg" style="${APP.profileTab===k ? 'background:var(--ep-surface);color:var(--ep-primary);box-shadow:var(--ep-shadow)' : 'color:var(--ep-text-sec)'}">${l}</button>`).join('')}
+              ${[['services','Послуги'],['portfolio','Портфоліо (6)'],['reviews','Відгуки (34)']].map(([k,l]) => `<button onclick="APP.profileTab='${k}';renderAll()" class="min-h-[38px] py-1.5 rounded-lg" style="${APP.profileTab===k ? 'background:var(--ep-surface);color:var(--ep-primary);box-shadow:var(--ep-shadow)' : 'color:var(--ep-text-sec)'}">${l}</button>`).join('')}
             </div>
             ${APP.profileTab === 'services' ? `<div class="space-y-2">
-              <div class="ep-card p-3 flex justify-between text-xs"><div><div class="font-bold">Заміна змішувача</div><div style="color:var(--ep-text-muted)">Фіксована ціна · виїзд</div></div><div class="font-bold">від 600 ₴</div></div>
-              <div class="ep-card p-3 flex justify-between text-xs"><div><div class="font-bold">Встановлення бойлера</div><div style="color:var(--ep-text-muted)">Під ключ із тестуванням</div></div><div class="font-bold">1 400 ₴</div></div>
+              <div class="ep-card p-3 flex justify-between items-center gap-2"><div><div class="font-bold text-sm">Заміна змішувача</div><div class="text-xs" style="color:var(--ep-text-muted)">Фіксована ціна · виїзд</div></div><div class="font-bold text-sm shrink-0">від 600 ₴</div></div>
+              <div class="ep-card p-3 flex justify-between items-center gap-2"><div><div class="font-bold text-sm">Встановлення бойлера</div><div class="text-xs" style="color:var(--ep-text-muted)">Під ключ із тестуванням</div></div><div class="font-bold text-sm shrink-0">1 400 ₴</div></div>
             </div>` : APP.profileTab === 'portfolio' ? `<div class="grid grid-cols-2 gap-2">
               ${photoThumb('Бойлер 80л · Оболонь')}${photoThumb('Заміна стояків', '#D1FAE5', '#047857')}${photoThumb('Тепла підлога', '#FEF3C7', '#B45309')}${photoThumb('Щиток 24 авт.')}
             </div>` : `<div class="space-y-2">
-              <div class="ep-card p-3 space-y-1.5 text-xs">
-                <div class="flex justify-between items-center"><span class="font-bold">Олена Ш.</span>${pill('Верифіковане замовлення', 'verified', 'shield')}</div>
-                <div style="color:var(--ep-accent)">★★★★★ 5.0</div>
-                <p style="color:var(--ep-text-sec)">Приїхав вчасно, усе зробив акуратно та чисто!</p>
+              <div class="ep-card p-3.5 space-y-1.5">
+                <div class="flex justify-between items-center gap-1"><span class="font-bold text-sm">Олена Ш.</span>${pill('Верифіковане замовлення', 'verified', 'shield')}</div>
+                <div class="text-xs font-semibold" style="color:var(--ep-accent)">★★★★★ 5.0</div>
+                <p class="text-sm leading-relaxed" style="color:var(--ep-text-sec)">Приїхав вчасно, усе зробив акуратно та чисто!</p>
               </div>
-              <div class="ep-card p-3 space-y-1.5 text-xs">
-                <div class="flex justify-between items-center"><span class="font-bold">Дмитро П.</span>${pill('Непідтверджене замовлення', 'muted')}</div>
-                <div style="color:var(--ep-accent)">★★★★☆ 4.0 <span class="text-xs" style="color:var(--ep-text-muted)">(вага 0.35)</span></div>
-                <p style="color:var(--ep-text-sec)">Швидко проконсультував і полагодив кран.</p>
+              <div class="ep-card p-3.5 space-y-1.5">
+                <div class="flex justify-between items-center gap-1"><span class="font-bold text-sm">Дмитро П.</span>${pill('Непідтверджене замовлення', 'muted')}</div>
+                <div class="text-xs font-semibold" style="color:var(--ep-accent)">★★★★☆ 4.0 <span style="color:var(--ep-text-muted)">(вага 0.35)</span></div>
+                <p class="text-sm leading-relaxed" style="color:var(--ep-text-sec)">Швидко проконсультував і полагодив кран.</p>
               </div>
             </div>`}
           </div>
           <!-- Sticky CTA Bar -->
           <div class="p-3 border-t flex gap-2 shrink-0" style="background:var(--ep-surface);border-color:var(--ep-border)">
-            ${st === 'edge' ? `<button onclick="navigateTo('P-09')" class="ep-btn-primary w-full text-xs">Це ваш профіль · Редагувати візитку</button>` : `
-              <button ${dis} onclick="APP.contactSheetOpen=true;APP.contactRevealsCount++;renderAll()" class="ep-btn-primary flex-1 text-xs flex items-center justify-center gap-1.5">${ico('phone', 15)} Показати контакти</button>
-              <button ${dis} onclick="navigateTo('C-07')" class="ep-btn-secondary px-3.5 text-xs">Замовити</button>`}
+            ${st === 'edge' ? `<button onclick="navigateTo('P-09')" class="ep-btn-primary w-full text-sm">Це ваш профіль · Редагувати візитку</button>` : `
+              <button ${dis} onclick="APP.contactSheetOpen=true;APP.contactRevealsCount++;renderAll()" class="ep-btn-primary flex-1 text-sm flex items-center justify-center gap-1.5">${ico('phone', 15)} Показати контакти</button>
+              <button ${dis} onclick="navigateTo('C-07')" class="ep-btn-secondary px-3.5 text-sm">Замовити</button>`}
           </div>
           <!-- Interactive Bottom Sheet for Contact Reveal -->
           ${APP.contactSheetOpen ? `<div class="absolute inset-0 z-20 flex flex-col justify-end" style="background:rgba(15,23,42,0.55)" onclick="APP.contactSheetOpen=false;renderAll()">
             <div class="p-4 rounded-t-3xl space-y-3" style="background:var(--ep-surface)" onclick="event.stopPropagation()">
               <div class="w-10 h-1 rounded-full mx-auto" style="background:var(--ep-border-strong)"></div>
               <div class="flex justify-between items-center"><div class="font-bold text-sm">Контакти · ${sp.name}</div>${pill('log_contact_reveal ✓', 'verified')}</div>
-              <div class="ep-card p-3 flex justify-between items-center"><span class="font-mono font-bold text-sm">+380 50 987 65 43</span><span class="px-3 py-1.5 rounded-lg text-xs font-bold text-white" style="background:var(--ep-verified-fill)">Зателефонувати</span></div>
-              <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
-                <div class="ep-btn-secondary flex items-center justify-center">Telegram: @maksym_san</div>
-                <div class="ep-btn-secondary flex items-center justify-center">Viber: +380 50...</div>
+              <div class="ep-card p-3 flex justify-between items-center"><span class="font-mono font-bold text-sm">+380 50 987 65 43</span><span class="px-3 py-2 rounded-lg text-xs font-bold text-white" style="background:var(--ep-verified-fill)">Зателефонувати</span></div>
+              <div class="grid grid-cols-2 gap-2 text-sm font-semibold">
+                <div class="ep-btn-secondary flex items-center justify-center text-xs">Telegram: @maksym_san</div>
+                <div class="ep-btn-secondary flex items-center justify-center text-xs">Viber: +380 50...</div>
               </div>
               <div class="text-xs text-center" style="color:var(--ep-text-muted)">Через 24–48 год нагадаємо підтвердити роботу для відгуку (C-11)</div>
             </div>
@@ -1047,34 +1111,34 @@
           if (st === 'empty') return genericEmpty('Новий тендер', 'Опишіть задачу — перевірені майстри надішлють свої ціни.', null);
           const dis = st === 'offline' ? 'disabled' : '';
           return `${mobileHeader('Нова заявка (Тендер)', 'C-01', '<span class="text-xs font-bold" style="color:var(--ep-primary)">Крок ' + APP.tenderStep + '/3</span>')}
-          <div class="px-4 pt-3 flex gap-1.5 shrink-0">${[1,2,3].map(s => `<button onclick="APP.tenderStep=${s};renderAll()" class="flex-1 h-1.5 rounded-full" style="background:${s<=APP.tenderStep ? 'var(--ep-primary)' : 'var(--ep-border)'}"></button>`).join('')}</div>
+          <div class="px-4 pt-3 flex gap-1.5 shrink-0">${[1,2,3].map(s => `<button onclick="APP.tenderStep=${s};renderAll()" aria-label="Крок ${s}" class="flex-1 h-2 rounded-full" style="background:${s<=APP.tenderStep ? 'var(--ep-primary-fill)' : 'var(--ep-border)'}"></button>`).join('')}</div>
           <div class="p-4 flex-1 overflow-y-auto thin-scroll space-y-3.5">
             ${APP.tenderStep === 1 ? `
-              <div class="space-y-1.5"><label class="text-xs font-semibold">Категорія</label><div class="ep-input h-11 px-3 flex items-center justify-between text-xs font-semibold"><span>Майстер на годину · Сантехніка</span><span>▾</span></div></div>
-              <div class="space-y-1.5"><label class="text-xs font-semibold">Що потрібно зробити? (5–120 симв.)</label><input value="Заміна змішувача на кухні" class="ep-input w-full h-11 px-3 text-xs" /></div>
-              <div class="space-y-1.5"><label class="text-xs font-semibold">Детальний опис</label><textarea rows="3" class="ep-input w-full p-3 text-xs">Потрібно демонтувати старий змішувач і встановити новий (вже куплений).</textarea></div>
+              <div class="space-y-1.5"><label class="text-xs font-semibold">Категорія</label><div class="ep-input h-11 px-3 flex items-center justify-between text-sm font-semibold"><span>Майстер на годину · Сантехніка</span><span>▾</span></div></div>
+              <div class="space-y-1.5"><label class="text-xs font-semibold">Що потрібно зробити? (5–120 симв.)</label><input value="Заміна змішувача на кухні" class="ep-input w-full h-11 px-3 text-sm" /></div>
+              <div class="space-y-1.5"><label class="text-xs font-semibold">Детальний опис</label><textarea rows="3" class="ep-input w-full p-3 text-sm leading-relaxed">Потрібно демонтувати старий змішувач і встановити новий (вже куплений).</textarea></div>
               <div class="space-y-1.5">
                 <div class="flex justify-between text-xs"><span class="font-semibold">Фото проблеми</span>${pill('2 з 3 · ≤ 300 KB', 'info')}</div>
                 <div class="grid grid-cols-3 gap-2">${photoThumb('Сифон (180 KB)')}${photoThumb('Змішувач (210 KB)')}<button class="rounded-xl border-2 border-dashed flex flex-col items-center justify-center text-xs font-semibold min-h-[74px]" style="border-color:var(--ep-border-strong);color:var(--ep-primary)">+ Фото</button></div>
               </div>
             ` : APP.tenderStep === 2 ? `
-              <div class="space-y-1.5"><label class="text-xs font-semibold">Формат надання</label><div class="grid grid-cols-3 gap-1.5 text-xs font-semibold"><div class="py-2.5 rounded-xl text-center text-white" style="background:var(--ep-primary)">Виїзд</div><div class="ep-input py-2.5 text-center">У майстра</div><div class="ep-input py-2.5 text-center">Онлайн</div></div></div>
-              ${st === 'edge' ? `<div class="p-2.5 rounded-xl text-xs" style="background:var(--ep-accent-soft);color:var(--ep-accent)"><b>КАТОТТГ Fallback активний</b> (85% Google Maps квоти). Оберіть район зі списку і введіть вулицю вручну.</div>` : ''}
-              <div class="space-y-1.5"><label class="text-xs font-semibold">${st==='edge' ? 'Місто та район (КАТОТТГ)' : 'Адреса (Google Places Session Token)'}</label><input value="Київ, Оболонський р-н, пр-т Івасюка, 24" class="ep-input w-full h-11 px-3 text-xs" /></div>
+              <div class="space-y-1.5"><label class="text-xs font-semibold">Формат надання</label><div class="grid grid-cols-3 gap-1.5 text-sm font-semibold"><div class="min-h-[44px] flex items-center justify-center rounded-xl text-white" style="background:var(--ep-primary-fill)">Виїзд</div><div class="ep-input flex items-center justify-center">У майстра</div><div class="ep-input flex items-center justify-center">Онлайн</div></div></div>
+              ${st === 'edge' ? `<div class="p-2.5 rounded-xl text-sm" style="background:var(--ep-accent-soft);color:var(--ep-accent)"><b>КАТОТТГ Fallback активний</b> (85% Google Maps квоти). Оберіть район зі списку і введіть вулицю вручну.</div>` : ''}
+              <div class="space-y-1.5"><label class="text-xs font-semibold">${st==='edge' ? 'Місто та район (КАТОТТГ)' : 'Адреса (Google Places Session Token)'}</label><input value="Київ, Оболонський р-н, пр-т Івасюка, 24" class="ep-input w-full h-11 px-3 text-sm" /></div>
               <div class="p-3 rounded-xl text-xs flex items-start gap-2" style="background:var(--ep-verified-soft);color:var(--ep-verified)">${ico('lock', 15)}<span>Точну адресу та телефон побачить <b>лише обраний вами виконавець</b> (order_private_details).</span></div>
-              <div class="grid grid-cols-2 gap-2"><div class="space-y-1"><label class="text-xs font-semibold">Бюджет від (₴)</label><input value="800" class="ep-input w-full h-10 px-3 text-xs" /></div><div class="space-y-1"><label class="text-xs font-semibold">до (₴)</label><input value="1400" class="ep-input w-full h-10 px-3 text-xs" /></div></div>
+              <div class="grid grid-cols-2 gap-2"><div class="space-y-1"><label class="text-xs font-semibold">Бюджет від (₴)</label><input value="800" class="ep-input w-full h-11 px-3 text-sm" /></div><div class="space-y-1"><label class="text-xs font-semibold">до (₴)</label><input value="1400" class="ep-input w-full h-11 px-3 text-sm" /></div></div>
             ` : `
-              <div class="ep-card p-3.5 space-y-2 text-xs">
+              <div class="ep-card p-3.5 space-y-2.5">
                 <div class="font-bold text-sm">Приватні контакти (order_private_details)</div>
-                <div class="space-y-1"><label class="font-semibold">Телефон (+380)</label><input value="+380 67 123 45 67" class="ep-input w-full h-10 px-3 font-mono" /></div>
-                <div class="space-y-1"><label class="font-semibold">Квартира / домофон</label><input value="кв. 45, під'їзд 2, код 45#" class="ep-input w-full h-10 px-3" /></div>
+                <div class="space-y-1"><label class="text-xs font-semibold">Телефон (+380)</label><input value="+380 67 123 45 67" class="ep-input w-full h-11 px-3 text-sm font-mono" /></div>
+                <div class="space-y-1"><label class="text-xs font-semibold">Квартира / домофон</label><input value="кв. 45, під'їзд 2, код 45#" class="ep-input w-full h-11 px-3 text-sm" /></div>
               </div>
               <div class="text-xs" style="color:var(--ep-text-sec)">Заявка активна 7 днів. Ліміт створення: до 10 замовлень/добу.</div>
             `}
           </div>
           <div class="p-3 border-t flex gap-2 shrink-0" style="background:var(--ep-surface);border-color:var(--ep-border)">
-            ${APP.tenderStep > 1 ? `<button onclick="APP.tenderStep--;renderAll()" class="ep-btn-secondary px-4 text-xs">Назад</button>` : ''}
-            <button ${dis} onclick="${APP.tenderStep < 3 ? 'APP.tenderStep++;renderAll()' : 'navigateTo(\'C-09\')'}" class="ep-btn-primary flex-1 text-xs">${APP.tenderStep < 3 ? 'Далі →' : 'Опублікувати тендер'}</button>
+            ${APP.tenderStep > 1 ? `<button onclick="APP.tenderStep--;renderAll()" class="ep-btn-secondary px-4 text-sm">Назад</button>` : ''}
+            <button ${dis} onclick="${APP.tenderStep < 3 ? 'APP.tenderStep++;renderAll()' : 'navigateTo(\'C-09\')'}" class="ep-btn-primary flex-1 text-sm">${APP.tenderStep < 3 ? 'Далі →' : 'Опублікувати тендер'}</button>
           </div>`;
         }
       },
@@ -1092,14 +1156,14 @@
           const dis = st === 'offline' ? 'disabled' : '';
           return `${mobileHeader('Пряме замовлення', 'C-05')}
           <div class="p-4 flex-1 overflow-y-auto thin-scroll space-y-3.5">
-            <div class="ep-card p-3 flex items-center gap-3">${avatar('МК','#1D4ED8',38)}<div><div class="font-bold text-xs">Максим Коваленко</div><div class="text-xs" style="color:var(--ep-verified)">Перевірений ФОП · ★ 4.92</div></div></div>
-            ${st === 'edge' ? `<div class="p-3 rounded-xl text-xs" style="background:var(--ep-danger-soft);color:var(--ep-danger)">Ви не можете створити пряме замовлення для власного профілю виконавця.</div>` : ''}
-            <div class="space-y-1"><label class="text-xs font-semibold">Послуга</label><div class="ep-input h-10 px-3 flex items-center justify-between text-xs"><span>Встановлення бойлера</span><span>▾</span></div></div>
+            <div class="ep-card p-3 flex items-center gap-3">${avatar('МК','#1D4ED8',40)}<div><div class="font-bold text-sm">Максим Коваленко</div><div class="text-xs" style="color:var(--ep-verified)">Перевірений ФОП · ★ 4.92</div></div></div>
+            ${st === 'edge' ? `<div class="p-3 rounded-xl text-sm" style="background:var(--ep-danger-soft);color:var(--ep-danger)">Ви не можете створити пряме замовлення для власного профілю виконавця.</div>` : ''}
+            <div class="space-y-1"><label class="text-xs font-semibold">Послуга</label><div class="ep-input h-11 px-3 flex items-center justify-between text-sm"><span>Встановлення бойлера</span><span>▾</span></div></div>
             <div class="grid grid-cols-2 gap-2">
-              <div class="space-y-1"><label class="text-xs font-semibold">Бажана дата</label><input value="15.01.2027" class="ep-input w-full h-10 px-3 text-xs" /></div>
-              <div class="space-y-1"><label class="text-xs font-semibold">Інтервал</label><input value="Ранок 09–12" class="ep-input w-full h-10 px-3 text-xs" /></div>
+              <div class="space-y-1"><label class="text-xs font-semibold">Бажана дата</label><input value="${formatOffsetDate(3)}" class="ep-input w-full h-11 px-3 text-sm" /></div>
+              <div class="space-y-1"><label class="text-xs font-semibold">Інтервал</label><input value="Ранок 09–12" class="ep-input w-full h-11 px-3 text-sm" /></div>
             </div>
-            <div class="space-y-1"><label class="text-xs font-semibold">Опис та фото (1 з 3 · ≤ 300 KB)</label><textarea rows="2" class="ep-input w-full p-2.5 text-xs">Бойлер 80л, стіна цегляна, підведення є.</textarea></div>
+            <div class="space-y-1"><label class="text-xs font-semibold">Опис та фото (1 з 3 · ≤ 300 KB)</label><textarea rows="2" class="ep-input w-full p-2.5 text-sm leading-relaxed">Бойлер 80л, стіна цегляна, підведення є.</textarea></div>
             <div class="p-3 rounded-xl text-xs flex items-start gap-2" style="background:var(--ep-accent-soft);color:var(--ep-accent)">${ico('clock', 15)}<span>Майстер має <b>48 год</b> на відповідь (нагадаємо через 24 год). Якщо не відповість — зможете перетворити запит у тендер в 1 клік.</span></div>
             <button ${dis} onclick="navigateTo('C-10')" class="ep-btn-primary w-full text-sm">Надіслати запит майстру</button>
           </div>`;
@@ -1191,17 +1255,17 @@
             <div class="ep-card p-3.5 space-y-2">
               <div class="flex justify-between items-center">${pill(st==='edge' ? 'Новий час (rescheduled)' : 'Очікує відповіді (48 год)', st==='edge' ? 'accent' : 'warning', 'clock')}<span class="text-xs font-mono" style="color:var(--ep-text-muted)">#DIR-209</span></div>
               <div class="font-bold text-sm">Встановлення бойлера 80 л</div>
-              <div class="text-xs" style="color:var(--ep-text-sec)">Бажаний час: 15.01.2027, 09:00–12:00</div>
+              <div class="text-xs" style="color:var(--ep-text-sec)">Бажаний час: ${formatOffsetDate(3)}, 09:00–12:00</div>
               <div class="flex items-center gap-2.5 pt-2 border-t" style="border-color:var(--ep-border)">${avatar('МК','#1D4ED8',34)}<div class="text-xs"><div class="font-bold">Максим Коваленко</div><div style="color:var(--ep-verified)">Перевірений ФОП</div></div></div>
             </div>
             ${st === 'edge' ? `<div class="ep-card p-3.5 space-y-2.5" style="border-color:var(--ep-accent)">
               <div class="font-bold text-xs" style="color:var(--ep-accent)">Майстер запропонував інший час:</div>
-              <div class="text-sm font-bold">16.01.2027, 14:00 – 16:00</div>
-              <div class="text-xs" style="color:var(--ep-text-sec)">Коментар: «Завтра зайнятий на об'єкті, у четвер вільний».</div>
-              <div class="flex gap-2"><button ${dis} onclick="navigateTo('M-02')" class="ep-btn-primary flex-1 text-xs">Прийняти новий час</button><button ${dis} class="ep-btn-secondary px-3 text-xs">Скасувати</button></div>
+              <div class="text-sm font-bold">${formatOffsetDate(4)}, 14:00 – 16:00</div>
+              <div class="text-sm" style="color:var(--ep-text-sec)">Коментар: «Завтра зайнятий на об'єкті, у четвер вільний».</div>
+              <div class="flex gap-2"><button ${dis} onclick="navigateTo('M-02')" class="ep-btn-primary flex-1 text-sm">Прийняти новий час</button><button ${dis} class="ep-btn-secondary px-3 text-sm">Скасувати</button></div>
             </div>` : `<div class="p-3 rounded-xl text-xs" style="background:var(--ep-subtle);color:var(--ep-text-sec)">Якщо майстер не відповість протягом 48 год, статус стане <b>expired</b>, і ви зможете створити тендер в 1 клік.</div>
-            <button ${dis} onclick="navigateTo('C-12')" class="ep-btn-primary w-full text-xs">Позначити виконаним і оцінити</button>
-            <button ${dis} class="ep-btn-secondary w-full text-xs" style="color:var(--ep-danger)">Скасувати запит</button>`}
+            <button ${dis} onclick="navigateTo('C-12')" class="ep-btn-primary w-full text-sm">Позначити виконаним і оцінити</button>
+            <button ${dis} class="ep-btn-secondary w-full text-sm" style="color:var(--ep-danger)">Скасувати запит</button>`}
           </div>`;
         }
       },
@@ -1220,19 +1284,19 @@
           return `${mobileHeader('Підтвердження послуги', 'C-08')}
           <div class="p-4 flex-1 overflow-y-auto thin-scroll space-y-4">
             <div class="ep-card p-4 text-center space-y-2.5">
-              <div class="flex justify-center">${avatar('ЧД','#059669',52)}</div>
+              <div class="flex justify-center">${avatar('ЧД','#047857',52)}</div>
               <div class="font-bold text-base">Чи домовилися ви з ТОВ «Чистий Дім»?</div>
-              <p class="text-xs" style="color:var(--ep-text-sec)">Ви переглядали контакти 26 годин тому. Зафіксуйте виконану роботу, щоб залишити відгук і допомогти іншим.</p>
+              <p class="text-sm leading-relaxed" style="color:var(--ep-text-sec)">Ви переглядали контакти 26 годин тому. Зафіксуйте виконану роботу, щоб залишити відгук і допомогти іншим.</p>
             </div>
             ${st === 'edge' ? `<div class="ep-card p-4 space-y-2.5" style="border-color:var(--ep-danger)">
               <div class="font-bold text-sm" style="color:var(--ep-danger)">Виконавець заперечив факт роботи (rejected)</div>
-              <p class="text-xs" style="color:var(--ep-text-sec)">Софт-відгук недоступний. Якщо послуга справді відбулася — надішліть скриншот переписки або чек модератору.</p>
-              <button ${dis} class="ep-btn-secondary w-full text-xs">Подати оскарження з доказом (reports)</button>
+              <p class="text-sm leading-relaxed" style="color:var(--ep-text-sec)">Софт-відгук недоступний. Якщо послуга справді відбулася — надішліть скриншот переписки або чек модератору.</p>
+              <button ${dis} class="ep-btn-secondary w-full text-sm">Подати оскарження з доказом (reports)</button>
             </div>` : `<div class="ep-card p-3.5 space-y-2.5">
-              <div class="space-y-1"><label class="text-xs font-semibold">Що виконувалось?</label><input value="Хімчистка дивана 3-місного" class="ep-input w-full h-10 px-3 text-xs" /></div>
-              <div class="space-y-1"><label class="text-xs font-semibold">Дата виконання</label><input value="01.01.2027" class="ep-input w-full h-10 px-3 text-xs" /></div>
-              <button ${dis} onclick="navigateTo('C-12')" class="ep-btn-primary w-full text-xs">Так, робота виконана →</button>
-              <button ${dis} onclick="navigateTo('C-08')" class="ep-btn-secondary w-full text-xs">Ні, не домовились</button>
+              <div class="space-y-1"><label class="text-xs font-semibold">Що виконувалось?</label><input value="Хімчистка дивана 3-місного" class="ep-input w-full h-11 px-3 text-sm" /></div>
+              <div class="space-y-1"><label class="text-xs font-semibold">Дата виконання</label><input value="${formatOffsetDate(0)}" class="ep-input w-full h-11 px-3 text-sm" /></div>
+              <button ${dis} onclick="navigateTo('C-12')" class="ep-btn-primary w-full text-sm">Так, робота виконана →</button>
+              <button ${dis} onclick="navigateTo('C-08')" class="ep-btn-secondary w-full text-sm">Ні, не домовились</button>
             </div>
             <div class="text-xs text-center" style="color:var(--ep-text-muted)">Після підтвердження майстром (або 7 днів без відповіді) відкриється форма відгуку.</div>`}
           </div>`;
@@ -1339,12 +1403,12 @@
             <div class="space-y-1.5">
               <label class="text-xs font-semibold">Ваш статус</label>
               <div class="grid grid-cols-3 gap-1.5 text-xs font-semibold">
-                ${[['individual','Фізособа'],['fop','ФОП'],['company','Компанія']].map(([k,l]) => `<button onclick="APP.kycType='${k}';renderAll()" class="py-2.5 rounded-xl border" style="${APP.kycType===k ? 'background:var(--ep-primary);color:#fff;border-color:var(--ep-primary)' : 'background:var(--ep-surface);border-color:var(--ep-border)'}">${l}</button>`).join('')}
+                ${[['individual','Фізособа'],['fop','ФОП'],['company','Компанія']].map(([k,l]) => `<button onclick="APP.kycType='${k}';renderAll()" class="min-h-[44px] py-2 rounded-xl border" style="${APP.kycType===k ? 'background:var(--ep-primary-fill);color:#fff;border-color:var(--ep-primary-fill)' : 'background:var(--ep-surface);border-color:var(--ep-border)'}">${l}</button>`).join('')}
               </div>
             </div>
-            <div class="space-y-1"><label class="text-xs font-semibold">Назва профілю / компанії</label><input value="Максим Коваленко" class="ep-input w-full h-10 px-3 text-xs" /></div>
+            <div class="space-y-1"><label class="text-xs font-semibold">Назва профілю / компанії</label><input value="Максим Коваленко" class="ep-input w-full h-11 px-3 text-sm" /></div>
             <div class="space-y-1"><label class="text-xs font-semibold">Категорії послуг (1–5)</label><div class="flex flex-wrap gap-1.5">${pill('Сантехніка ✓','primary')}${pill('Електрика ✓','primary')}${pill('+ Додати','muted')}</div></div>
-            <div class="space-y-1"><label class="text-xs font-semibold">Робочий телефон (+380)</label><input value="+380 50 987 65 43" class="ep-input w-full h-10 px-3 text-xs font-mono" /></div>
+            <div class="space-y-1"><label class="text-xs font-semibold">Робочий телефон (+380)</label><input value="+380 50 987 65 43" class="ep-input w-full h-11 px-3 text-sm font-mono" /></div>
             <div class="p-3 rounded-xl text-xs" style="background:var(--ep-info-soft);color:var(--ep-info)">У каталозі ваші контакти відкриті авторизованим клієнтам за кнопкою «Показати контакти» — це дає максимум звернень.</div>
             ${st === 'edge' ? `<div class="p-2.5 rounded-xl text-xs" style="background:var(--ep-accent-soft);color:var(--ep-accent)">Ваш +380 ще не підтверджено — наступний крок відкриє SMS OTP (S-02).</div>` : ''}
             <button ${dis} onclick="navigateTo('${st==='edge' ? 'S-02' : 'P-02'}')" class="ep-btn-primary w-full text-sm">Активувати профіль виконавця</button>
@@ -1507,9 +1571,9 @@
             ${st === 'edge' ? `<div class="ep-card p-4 space-y-3" style="border-color:var(--ep-primary)">
               ${pill('direct_followup · pending_confirmation', 'info')}
               <div class="font-bold text-sm">Дмитро П. підтвердив вашу роботу</div>
-              <p class="text-xs" style="color:var(--ep-text-sec)">Послуга: «Ремонт крана», дата 01.01.2027 (після перегляду ваших контактів). Якщо не відповісте за 7 днів — клієнт зможе залишити софт-відгук.</p>
-              <button ${dis} onclick="navigateTo('P-06')" class="ep-btn-primary w-full text-xs">Підтвердити, що робота була (confirmed)</button>
-              <button ${dis} onclick="navigateTo('P-06')" class="ep-btn-secondary w-full text-xs" style="color:var(--ep-danger)">Заперечити — роботи не було (rejected)</button>
+              <p class="text-sm leading-relaxed" style="color:var(--ep-text-sec)">Послуга: «Ремонт крана», дата ${formatOffsetDate(0)} (після перегляду ваших контактів). Якщо не відповісте за 7 днів — клієнт зможе залишити софт-відгук.</p>
+              <button ${dis} onclick="navigateTo('P-06')" class="ep-btn-primary w-full text-sm">Підтвердити, що робота була (confirmed)</button>
+              <button ${dis} onclick="navigateTo('P-06')" class="ep-btn-secondary w-full text-sm" style="color:var(--ep-danger)">Заперечити — роботи не було (rejected)</button>
             </div>` : `
             <div class="ep-card p-3.5 space-y-2">
               <div class="flex justify-between">${pill('В роботі', 'primary')}<span class="font-bold text-sm">950 ₴</span></div>
@@ -1518,13 +1582,13 @@
             </div>
             <div class="ep-card p-3.5 space-y-2" style="border-color:var(--ep-verified)">
               <div class="text-xs font-bold flex items-center gap-1.5" style="color:var(--ep-verified)">${ico('lock', 14)} Приватні дані клієнта (order_private_details)</div>
-              <div class="text-xs font-mono font-bold">+380 67 123 45 67</div>
-              <div class="text-xs"><b>Адреса:</b> Київ, пр-т Володимира Івасюка, 24, кв. 45, під'їзд 2, код 45#</div>
+              <div class="text-sm font-mono font-bold">+380 67 123 45 67</div>
+              <div class="text-sm"><b>Адреса:</b> Київ, пр-т Володимира Івасюка, 24, кв. 45, під'їзд 2, код 45#</div>
               <div class="text-xs" style="color:var(--ep-text-muted)">Збережено локально в кеші для доступу на виїзді без зв’язку</div>
             </div>
             <div class="flex gap-2">
-              <button ${dis} onclick="navigateTo('M-02')" class="ep-btn-secondary flex-1 text-xs">Чат</button>
-              <button ${dis} onclick="navigateTo('C-12')" class="ep-btn-primary flex-1 text-xs">Завершити роботу</button>
+              <button ${dis} onclick="navigateTo('M-02')" class="ep-btn-secondary flex-1 text-sm">Чат</button>
+              <button ${dis} onclick="navigateTo('C-12')" class="ep-btn-primary flex-1 text-sm">Завершити роботу</button>
             </div>`}
           </div>`;
         }
@@ -1546,11 +1610,11 @@
               <div class="ep-card p-3.5"><div class="text-xs" style="color:var(--ep-text-muted)">Рейтинг</div><div class="text-2xl font-bold mt-1" style="color:var(--ep-accent)">★ 4.92</div><div class="text-xs" style="color:var(--ep-text-muted)">31 верифікований</div></div>
             </div>
             <button onclick="navigateTo('P-13')" class="ep-card w-full p-3.5 flex items-center justify-between text-left">
-              <div><div class="font-bold text-xs flex items-center gap-1.5">${ico('shield', 15)} Верифікація ФОП / KYC</div><div class="text-xs" style="color:var(--ep-verified)">Статус: Перевірений ФОП</div></div>
+              <div><div class="font-bold text-sm flex items-center gap-1.5">${ico('shield', 15)} Верифікація ФОП / KYC</div><div class="text-xs" style="color:var(--ep-verified)">Статус: Перевірений ФОП</div></div>
               <span>→</span>
             </button>
             <div class="ep-card p-3.5 space-y-1.5" style="background:var(--ep-accent-soft)">
-              <div class="flex justify-between items-center"><span class="font-bold text-xs" style="color:var(--ep-accent)">Статус PRO · Активний до 01.03.2027</span>${pill('iOS 3.1.1 OK','verified')}</div>
+              <div class="flex justify-between items-center"><span class="font-bold text-xs" style="color:var(--ep-accent)">Статус PRO · Активний до ${formatOffsetDate(60)}</span>${pill('iOS 3.1.1 OK','verified')}</div>
               <div class="text-xs" style="color:var(--ep-text-sec)">${st==='edge' ? 'В iOS-білді відсутні кнопки купівлі й зовнішні посилання оплати (лише активація промокоду).' : 'Активуйте промокод або перевірте статус профілю.'}</div>
             </div>
             <div class="ep-card divide-y text-sm" style="border-color:var(--ep-border)">
@@ -1690,12 +1754,12 @@
               <div>Причина: «Розмите фото документа». OpenDataBot тимчасово недоступний — застосовано <b>manual</b> перевірку в ЄДР.</div>
             </div>` : `<div class="p-3 rounded-xl text-xs" style="background:var(--ep-verified-soft);color:var(--ep-verified)">Без Дія та BankID · SLA перевірки фаундером: <b>24–48 год у робочі дні</b>.</div>`}
             <div class="grid grid-cols-3 gap-1.5 text-xs font-semibold">
-              ${[['individual','Фізособа'],['fop','ФОП (РНОКПП)'],['company','ТОВ (ЄДРПОУ)']].map(([k,l]) => `<button onclick="APP.kycType='${k}';renderAll()" class="py-2 rounded-xl border" style="${APP.kycType===k ? 'background:var(--ep-primary);color:#fff;border-color:var(--ep-primary)' : 'background:var(--ep-surface);border-color:var(--ep-border)'}">${l}</button>`).join('')}
+              ${[['individual','Фізособа'],['fop','ФОП (РНОКПП)'],['company','ТОВ (ЄДРПОУ)']].map(([k,l]) => `<button onclick="APP.kycType='${k}';renderAll()" class="min-h-[44px] py-2 rounded-xl border" style="${APP.kycType===k ? 'background:var(--ep-primary-fill);color:#fff;border-color:var(--ep-primary-fill)' : 'background:var(--ep-surface);border-color:var(--ep-border)'}">${l}</button>`).join('')}
             </div>
-            ${APP.kycType === 'fop' ? `<div class="space-y-1"><label class="text-xs font-semibold">РНОКПП ФОП (10 цифр)</label><input value="3145609821" class="ep-input w-full h-10 px-3 text-xs font-mono" /><div class="text-xs" style="color:var(--ep-verified)">${ico('lock', 11)} Зберігається у tax_id_private — НІКОЛИ не публікується в профілі</div></div>` : APP.kycType === 'company' ? `<div class="space-y-2"><div class="space-y-1"><label class="text-xs font-semibold">Код ЄДРПОУ (8 цифр — публічний)</label><input value="43219876" class="ep-input w-full h-10 px-3 text-xs font-mono" /></div><div class="space-y-1"><label class="text-xs font-semibold">Назва юридичної особи</label><input value="ТОВ «Чистий Дім»" class="ep-input w-full h-10 px-3 text-xs" /></div></div>` : ''}
+            ${APP.kycType === 'fop' ? `<div class="space-y-1"><label class="text-xs font-semibold">РНОКПП ФОП (10 цифр)</label><input value="3145609821" class="ep-input w-full h-11 px-3 text-sm font-mono" /><div class="text-xs" style="color:var(--ep-verified)">${ico('lock', 12)} Зберігається у tax_id_private — НІКОЛИ не публікується в профілі</div></div>` : APP.kycType === 'company' ? `<div class="space-y-2"><div class="space-y-1"><label class="text-xs font-semibold">Код ЄДРПОУ (8 цифр — публічний)</label><input value="43219876" class="ep-input w-full h-11 px-3 text-sm font-mono" /></div><div class="space-y-1"><label class="text-xs font-semibold">Назва юридичної особи</label><input value="ТОВ «Чистий Дім»" class="ep-input w-full h-11 px-3 text-sm" /></div></div>` : ''}
             <div class="grid grid-cols-2 gap-2">${photoThumb(APP.kycType==='company' ? 'ID директора' : 'Фото ID-картки')}${photoThumb('Селфі з ID', '#ECFDF5', '#047857')}</div>
             <label class="flex items-start gap-2 text-xs p-2.5 rounded-xl" style="background:var(--ep-subtle)"><input type="checkbox" checked class="mt-0.5 accent-[#1D4ED8]"/><span>Надаю згоду на KYC. Фото автовидаляються через <b>7 днів</b> після схвалення або <b>30 днів</b> після відхилення.</span></label>
-            <button ${dis} onclick="navigateTo('P-08')" class="ep-btn-primary w-full text-xs">Надіслати на перевірку</button>
+            <button ${dis} onclick="navigateTo('P-08')" class="ep-btn-primary w-full text-sm">Надіслати на перевірку</button>
           </div>`;
         }
       },
@@ -1839,7 +1903,7 @@
           return adminShell('A-06', 'Користувачі та виконавці', `<div class="space-y-3">
             <input placeholder="Пошук за іменем, UUID, ЄДРПОУ або phone_hash..." class="ep-input w-full h-10 px-3 text-xs" />
             <div class="ep-card p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
-              <div><div class="font-bold text-sm">Максим Коваленко · ФОП</div><div style="color:var(--ep-text-sec)">★ 4.92 (34) · 64 контактів/30д · PRO до 01.03.2027</div></div>
+              <div><div class="font-bold text-sm">Максим Коваленко · ФОП</div><div style="color:var(--ep-text-sec)">★ 4.92 (34) · 64 контактів/30д · PRO до ${formatOffsetDate(60)}</div></div>
               <div class="flex gap-2"><button class="ep-btn-secondary px-3 text-xs">Продовжити PRO</button><button class="ep-btn-danger px-3 text-xs">Заблокувати</button></div>
             </div>
           </div>`);
@@ -2061,25 +2125,28 @@
           </div>`;
       } else {
         const swatches = [
-          { n:'Primary Cobalt', h:'#1D4ED8', d:'#3B82F6', c:'6.7:1 AA' },
-          { n:'Verified Emerald', h:'#059669', d:'#10B981', c:'5.1:1 AA' },
-          { n:'Accent Amber', h:'#D97706', d:'#F59E0B', c:'4.8:1 AA' },
-          { n:'Danger Red', h:'#DC2626', d:'#F87171', c:'4.6:1 AA' },
-          { n:'Canvas Light/Dark', h:'#F8FAFC', d:'#0B1120', c:'17.8:1 AAA' },
-          { n:'Surface Light/Dark', h:'#FFFFFF', d:'#111827', c:'16.7:1 AAA' }
+          { n:'Primary Fill (CTA)', h:'#1D4ED8', d:'#2563EB', c:'6.7 / 5.2 AA' },
+          { n:'Primary Text/Link', h:'#1D4ED8', d:'#60A5FA', c:'6.2 / 5.8 AA' },
+          { n:'Verified Fill (CTA)', h:'#047857', d:'#047857', c:'5.5:1 AA' },
+          { n:'Accent Amber Text', h:'#B45309', d:'#FBBF24', c:'4.8 / 9.0 AA' },
+          { n:'Danger Fill (CTA)', h:'#B91C1C', d:'#DC2626', c:'6.5 / 4.8 AA' },
+          { n:'Text Muted (on Subtle)', h:'#526075', d:'#94A3B8', c:'5.8 / 5.7 AA' },
+          { n:'Canvas / Surface', h:'#F8FAFC', d:'#111827', c:'17.9 / 17.0 AAA' }
         ];
         body.innerHTML = `
-          <div class="font-bold text-sm">Токени ePosluga2.0</div>
+          <div class="font-bold text-sm">Токени ePosluga2.0 (36/36 WCAG AA)</div>
           <p class="text-[var(--muted-foreground)]">Синхронізовано з <code>design/design-tokens.json</code> та <code>docs/10-design-system.md</code>.</p>
           <div class="space-y-2">${swatches.map(s => `<div class="p-2 rounded-lg border border-[var(--border)] flex items-center justify-between gap-2">
             <div class="flex items-center gap-2"><span class="w-5 h-5 rounded border" style="background:${s.h}"></span><span class="w-5 h-5 rounded border" style="background:${s.d}"></span><div><div class="font-semibold">${s.n}</div><div class="font-mono text-xs text-[var(--muted-foreground)]">${s.h} / ${s.d}</div></div></div>
-            <span class="font-mono text-xs font-bold text-[#059669]">${s.c}</span>
+            <span class="font-mono text-xs font-bold text-[#047857]">${s.c}</span>
           </div>`).join('')}</div>
           <div class="p-2.5 rounded-lg bg-[var(--background)] space-y-1 text-xs">
-            <div class="font-bold">Сітка і Touch Targets</div>
-            <div>• Мін. текст: 12px · Font Scale до 1.5×</div>
-            <div>• Touch target: ≥ 44pt (iOS) / 48dp (Android)</div>
-            <div>• Радіуси: картки 16px · кнопки 12px</div>
+            <div class="font-bold">Доступність, сітка і Touch Targets</div>
+            <div>• Контент: 14–15px · Метадані/бейджі: 12px</div>
+            <div>• Touch targets: 48px CTA (48dp Android / ≥44pt iOS)</div>
+            <div>• Клавіатура: <code>:focus-visible</code> 2px outline</div>
+            <div>• Рух: <code>prefers-reduced-motion</code> вимикає shimmer</div>
+            <div>• Font Scale до 1.5× · Радіуси 16px / 12px</div>
           </div>`;
       }
     }

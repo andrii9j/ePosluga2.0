@@ -35,18 +35,20 @@
         "borderStrong": "#CBD5E1",
         "textPrimary": "#0F172A",
         "textSecondary": "#475569",
-        "textMuted": "#64748B",
+        "textMuted": "#526075",
         "textInverse": "#FFFFFF",
         "primary": "#1D4ED8",
+        "primaryFill": "#1D4ED8",
         "primaryHover": "#1E40AF",
         "primarySoft": "#EFF6FF",
         "accent": "#B45309",
         "accentFill": "#D97706",
         "accentSoft": "#FFFBEB",
         "verified": "#047857",
-        "verifiedFill": "#059669",
+        "verifiedFill": "#047857",
         "verifiedSoft": "#ECFDF5",
-        "danger": "#DC2626",
+        "danger": "#B91C1C",
+        "dangerFill": "#B91C1C",
         "dangerSoft": "#FEF2F2",
         "warning": "#B45309",
         "warningSoft": "#FEF3C7",
@@ -66,16 +68,18 @@
         "textSecondary": "#CBD5E1",
         "textMuted": "#94A3B8",
         "textInverse": "#0F172A",
-        "primary": "#3B82F6",
-        "primaryHover": "#60A5FA",
+        "primary": "#60A5FA",
+        "primaryFill": "#2563EB",
+        "primaryHover": "#3B82F6",
         "primarySoft": "#172554",
         "accent": "#FBBF24",
         "accentFill": "#F59E0B",
         "accentSoft": "#451A03",
         "verified": "#34D399",
-        "verifiedFill": "#10B981",
+        "verifiedFill": "#047857",
         "verifiedSoft": "#064E3B",
         "danger": "#F87171",
+        "dangerFill": "#DC2626",
         "dangerSoft": "#450A0A",
         "warning": "#FBBF24",
         "warningSoft": "#451A03",
@@ -99,8 +103,9 @@
       "h2": { "size": 17, "lineHeight": 22, "weight": 600, "letterSpacing": "-0.01em" },
       "body": { "size": 15, "lineHeight": 21, "weight": 400 },
       "bodyMedium": { "size": 15, "lineHeight": 21, "weight": 500 },
+      "bodyCompact": { "size": 14, "lineHeight": 20, "weight": 400 },
       "caption": { "size": 13, "lineHeight": 18, "weight": 400 },
-      "micro": { "size": 12, "lineHeight": 16, "weight": 500 }
+      "micro": { "size": 12, "lineHeight": 16, "weight": 500, "usage": "metadata-and-badges-only" }
     },
     "maxFontScale": 1.5
   },
@@ -125,8 +130,22 @@
   "touchTarget": {
     "iosMinPt": 44,
     "androidMinDp": 48,
+    "crossPlatformMinPx": 48,
+    "minGapDp": 8,
     "buttonPrimaryHeight": 48,
     "tabBarHeight": 64
+  },
+  "accessibility": {
+    "focusRing": {
+      "widthPx": 2,
+      "offsetPx": 2,
+      "lightColor": "#1D4ED8",
+      "darkColor": "#60A5FA"
+    },
+    "reducedMotion": {
+      "disableSkeletonShimmer": true,
+      "disableTransitions": true
+    }
   },
   "elevation": {
     "cardLight": "0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04)",
