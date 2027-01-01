@@ -1,0 +1,152 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "meta": {
+    "brand": "ePosluga2.0",
+    "style": "Довірчий український сервісний стиль",
+    "wcagLevel": "2.1 AA",
+    "locale": "uk-UA",
+    "currency": "UAH"
+  },
+  "color": {
+    "brand": {
+      "cobalt50": "#EFF6FF",
+      "cobalt100": "#DBEAFE",
+      "cobalt500": "#2563EB",
+      "cobalt600": "#1D4ED8",
+      "cobalt700": "#1E40AF",
+      "amber50": "#FFFBEB",
+      "amber100": "#FEF3C7",
+      "amber500": "#F59E0B",
+      "amber600": "#D97706",
+      "amber700": "#B45309",
+      "emerald50": "#ECFDF5",
+      "emerald100": "#D1FAE5",
+      "emerald500": "#10B981",
+      "emerald600": "#059669",
+      "emerald700": "#047857"
+    },
+    "semantic": {
+      "light": {
+        "bgCanvas": "#F8FAFC",
+        "bgSurface": "#FFFFFF",
+        "bgSubtle": "#F1F5F9",
+        "bgElevated": "#FFFFFF",
+        "borderDefault": "#E2E8F0",
+        "borderStrong": "#CBD5E1",
+        "textPrimary": "#0F172A",
+        "textSecondary": "#475569",
+        "textMuted": "#64748B",
+        "textInverse": "#FFFFFF",
+        "primary": "#1D4ED8",
+        "primaryHover": "#1E40AF",
+        "primarySoft": "#EFF6FF",
+        "accent": "#B45309",
+        "accentFill": "#D97706",
+        "accentSoft": "#FFFBEB",
+        "verified": "#047857",
+        "verifiedFill": "#059669",
+        "verifiedSoft": "#ECFDF5",
+        "danger": "#DC2626",
+        "dangerSoft": "#FEF2F2",
+        "warning": "#B45309",
+        "warningSoft": "#FEF3C7",
+        "info": "#0369A1",
+        "infoSoft": "#E0F2FE",
+        "softReviewBg": "#F1F5F9",
+        "softReviewText": "#475569"
+      },
+      "dark": {
+        "bgCanvas": "#0B1120",
+        "bgSurface": "#111827",
+        "bgSubtle": "#1E293B",
+        "bgElevated": "#1F2937",
+        "borderDefault": "#1F2937",
+        "borderStrong": "#334155",
+        "textPrimary": "#F8FAFC",
+        "textSecondary": "#CBD5E1",
+        "textMuted": "#94A3B8",
+        "textInverse": "#0F172A",
+        "primary": "#3B82F6",
+        "primaryHover": "#60A5FA",
+        "primarySoft": "#172554",
+        "accent": "#FBBF24",
+        "accentFill": "#F59E0B",
+        "accentSoft": "#451A03",
+        "verified": "#34D399",
+        "verifiedFill": "#10B981",
+        "verifiedSoft": "#064E3B",
+        "danger": "#F87171",
+        "dangerSoft": "#450A0A",
+        "warning": "#FBBF24",
+        "warningSoft": "#451A03",
+        "info": "#38BDF8",
+        "infoSoft": "#082F49",
+        "softReviewBg": "#1E293B",
+        "softReviewText": "#CBD5E1"
+      }
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "ios": "SF Pro Text / SF Pro Display",
+      "android": "Roboto",
+      "web": "Inter, system-ui, -apple-system, sans-serif",
+      "mono": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "scale": {
+      "display": { "size": 24, "lineHeight": 30, "weight": 700, "letterSpacing": "-0.02em" },
+      "h1": { "size": 20, "lineHeight": 26, "weight": 700, "letterSpacing": "-0.01em" },
+      "h2": { "size": 17, "lineHeight": 22, "weight": 600, "letterSpacing": "-0.01em" },
+      "body": { "size": 15, "lineHeight": 21, "weight": 400 },
+      "bodyMedium": { "size": 15, "lineHeight": 21, "weight": 500 },
+      "caption": { "size": 13, "lineHeight": 18, "weight": 400 },
+      "micro": { "size": 12, "lineHeight": 16, "weight": 500 }
+    },
+    "maxFontScale": 1.5
+  },
+  "spacing": {
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "base": 16,
+    "lg": 20,
+    "xl": 24,
+    "2xl": 32,
+    "screenPaddingX": 16,
+    "sectionGap": 16
+  },
+  "radius": {
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 20,
+    "pill": 9999
+  },
+  "touchTarget": {
+    "iosMinPt": 44,
+    "androidMinDp": 48,
+    "buttonPrimaryHeight": 48,
+    "tabBarHeight": 64
+  },
+  "elevation": {
+    "cardLight": "0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04)",
+    "stickyBarLight": "0 -4px 16px rgba(15, 23, 42, 0.08)",
+    "sheetLight": "0 -8px 32px rgba(15, 23, 42, 0.16)"
+  },
+  "statusBadges": {
+    "open": { "labelUk": "Відкрито", "tone": "info", "icon": "megaphone" },
+    "requested": { "labelUk": "Очікує відповіді", "tone": "warning", "icon": "clock" },
+    "pending_confirmation": { "labelUk": "Чекає підтвердження", "tone": "warning", "icon": "clock" },
+    "rescheduled": { "labelUk": "Новий час", "tone": "accent", "icon": "calendar" },
+    "assigned": { "labelUk": "Майстра обрано", "tone": "primary", "icon": "user-check" },
+    "accepted": { "labelUk": "Прийнято", "tone": "primary", "icon": "check" },
+    "confirmed": { "labelUk": "Підтверджено", "tone": "verified", "icon": "shield-check" },
+    "in_progress": { "labelUk": "В роботі", "tone": "primary", "icon": "wrench" },
+    "completed": { "labelUk": "Завершено", "tone": "verified", "icon": "check-circle" },
+    "disputed": { "labelUk": "Спір", "tone": "danger", "icon": "alert-triangle" },
+    "declined": { "labelUk": "Відхилено", "tone": "muted", "icon": "x-circle" },
+    "rejected": { "labelUk": "Заперечено", "tone": "danger", "icon": "x-circle" },
+    "cancelled": { "labelUk": "Скасовано", "tone": "muted", "icon": "slash" },
+    "expired": { "labelUk": "Прострочено", "tone": "muted", "icon": "hourglass" }
+  }
+}
