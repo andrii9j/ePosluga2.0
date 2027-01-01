@@ -88,8 +88,9 @@ ePosluga2.0/
 ### 4.2. Пайплайн GitHub Actions
 - **На кожен Pull Request (`ci.yml`):**
   1. `pnpm lint` + `pnpm typecheck` (`apps/mobile`, `apps/admin`, `packages/shared`).
-  2. `pnpm test` (Vitest unit-тести).
-  3. Запуск локального Supabase у CI → `supabase db reset` → `supabase test db` (pgTAP тести RLS та інваріантів).
+  2. `pnpm lint:tokens` — перевірка (ESLint/grep) відсутності захардкоджених `#HEX`-кольорів у компонентах `apps/mobile/components` та `apps/admin/components` (дозволені лише семантичні токени з `design/design-tokens.json`).
+  3. `pnpm test` (Vitest unit-тести) + `pnpm test:a11y` (автоматизовані тести доступності RNTL + `jest-axe`).
+  4. Запуск локального Supabase у CI → `supabase db reset` → `supabase test db` (pgTAP тести RLS та інваріантів).
 - **На merge у `main` (`deploy-staging.yml`):**
   1. `supabase link --project-ref $SUPABASE_STAGING_PROJECT_REF` → `supabase db push` → `supabase functions deploy`.
   2. Автодеплой `apps/admin` на Vercel/CF Preview (`staging-admin.eposluga.ua`).
@@ -106,8 +107,10 @@ ePosluga2.0/
 | Рівень тестування | Інструмент | Що обов'язково покривається |
 | :--- | :--- | :--- |
 | **Unit-тести** | **Vitest** (`packages/shared`, `apps/mobile`, `apps/admin`) | Валідація `+380`, Zod-схеми форм, форматування цін/дат, байєсівський рейтинг, парсинг помилок API, логіка fallback КАТОТТГ |
+| **Автоматизовані тести доступності (Sprint 0–1+)** | **`@testing-library/react-native`** (a11y matchers) + **`jest-axe` / `axe-core`** (Expo Router Web, `apps/admin`) | Обов'язкові `accessibilityLabel`/`accessibilityRole` на кожному з 44 екранів, відсутність порушень WCAG 2.1 AA у CI, перевірка `:focus-visible`, touch targets (`44pt`/`48dp`), `accessibilityLiveRegion` на таймері `S-02` |
 | **DB / RLS / RPC інтеграційні тести** | **`supabase test db` (pgTAP)** на локальному Supabase | 1) Неможливість прочитати `order_private_details` чужим виконавцем; 2) Неможливість прочитати `verification_requests.tax_id_private` (РНОКПП) у каталозі; 3) Відсутність ескалації в `admin_roles`; 4) Спрацьовування лімітів фото (10/5/3) і Rate Limits (5/10/20/60/3); 5) Всі переходи `tender`, `direct`, `direct_followup`; 6) Заборона повторного софт-відгуку за `reviewer_phone_hash`; 7) Read-only чати після `request_account_deletion` |
 | **Mobile E2E тести** | **Maestro** (YAML-сценарії для React Native/Expo) | 5 критичних шляхів на емуляторах iOS/Android: вхід OTP → перемикач ролей → створення тендера + подача/прийняття пропозиції → показ контактів + чат → видалення акаунту |
+| **Модероване юзабіліті-тестування (до Sprint 3)** | **5–6 реальних сесій** (Замовники + Майстри) + перевірка VoiceOver / TalkBack | Наскрізні сценарії `S-01 → S-02 → S-03 → C-01 → C-06 → C-09 → M-02` і `S-01 → S-03 → P-01 → P-02 → P-04` із фокусом на ясність фільтрів (`C-03`), формату ціни (`P-04`) та вибору ролі (`S-03`) |
 
 ---
 

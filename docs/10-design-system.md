@@ -129,3 +129,7 @@ export default {
   },
 };
 ```
+
+### Контроль якості дизайн-системи у CI (Sprint 0+)
+- **Заборона «магічних» hex-кольорів (`pnpm lint:tokens`):** у компонентах `apps/mobile/components` та `apps/admin/components` заборонено використовувати сирі `#HEX`-літерали (дозволені лише семантичні класи NativeWind/Tailwind із `design/design-tokens.json`, щоб гарантувати консистентність `light`/`dark` тем).
+- **Автоматичні перевірки доступності (`pnpm test:a11y`):** `@testing-library/react-native` перевіряє `accessibilityLabel`/`accessibilityRole` на мобільних екранах, а `jest-axe` / `axe-core` контролює WCAG 2.1 AA для Expo Router Web та `apps/admin` (деталі в [06-roadmap-and-backlog.md](06-roadmap-and-backlog.md#5-тестова-стратегія-unit-dbrls-e2e)).

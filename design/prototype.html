@@ -301,6 +301,8 @@
       selectedMapPin: 0,
       ordersTab: 'active',
       proposalsTab: 'pending',
+      proposalPricingType: 'fixed',
+      p02TipDismissed: false,
       acceptModalOpen: false,
       acceptedProposalName: '',
       favoriteIds: { 'sp1': true, 'sp2': true },
@@ -739,7 +741,14 @@
             ${st === 'edge' ? `<div class="p-3 rounded-xl text-xs flex items-center justify-between gap-2" style="background:var(--ep-accent-soft);color:var(--ep-accent)"><span>Системні Push вимкнені в ОС</span><button class="underline font-bold">Відкрити</button></div>` : ''}
             <div class="ep-card p-3.5 space-y-3">
               <div class="text-xs font-bold uppercase tracking-wide" style="color:var(--ep-text-muted)">Push-сповіщення</div>
-              ${['Нові пропозиції й замовлення','Повідомлення чату','Тихий час (22:00 – 08:00)'].map(l => `<div class="flex items-center justify-between text-sm"><span>${l}</span><input type="checkbox" checked ${dis} class="w-4 h-4 accent-[#1D4ED8]" /></div>`).join('')}
+              ${[
+                { l: 'Нові пропозиції й замовлення', h: 'Відгуки на тендери, прямі запити та зміни статусів' },
+                { l: 'Повідомлення чату', h: 'Нові повідомлення від замовників і виконавців' },
+                { l: 'Тихий час (22:00 – 08:00)', h: 'Вимикає звук і банери push. Події зберігаються у Центрі сповіщень; критичні алерти безпеки та спори не блокуються.' }
+              ].map(item => `<label class="flex items-start justify-between gap-3 cursor-pointer">
+                <div class="space-y-0.5"><div class="text-sm font-medium">${item.l}</div><div class="text-xs leading-snug" style="color:var(--ep-text-muted)">${item.h}</div></div>
+                <input type="checkbox" role="switch" aria-checked="true" checked ${dis} class="w-5 h-5 mt-0.5 shrink-0 accent-[#1D4ED8]" />
+              </label>`).join('')}
             </div>
             <div class="ep-card p-3.5 space-y-2">
               <div class="text-xs font-bold uppercase tracking-wide" style="color:var(--ep-text-muted)">Безпека та UGC</div>
@@ -1259,9 +1268,13 @@
               <div class="flex items-center gap-2.5 pt-2 border-t" style="border-color:var(--ep-border)">${avatar('МК','#1D4ED8',34)}<div class="text-xs"><div class="font-bold">Максим Коваленко</div><div style="color:var(--ep-verified)">Перевірений ФОП</div></div></div>
             </div>
             ${st === 'edge' ? `<div class="ep-card p-3.5 space-y-2.5" style="border-color:var(--ep-accent)">
-              <div class="font-bold text-xs" style="color:var(--ep-accent)">Майстер запропонував інший час:</div>
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="font-bold text-xs" style="color:var(--ep-accent)">Майстер запропонував інший час:</div>
+                ${pill('Залишилось 24 год', 'warning', 'clock')}
+              </div>
               <div class="text-sm font-bold">${formatOffsetDate(4)}, 14:00 – 16:00</div>
               <div class="text-sm" style="color:var(--ep-text-sec)">Коментар: «Завтра зайнятий на об'єкті, у четвер вільний».</div>
+              <div class="p-2.5 rounded-xl text-xs" style="background:var(--ep-accent-soft);color:var(--ep-accent)">Підтвердьте або скасуйте до <b>${formatOffsetDate(2)}, 18:00</b> — інакше запит автоматично скасується (<code>expired</code>).</div>
               <div class="flex gap-2"><button ${dis} onclick="navigateTo('M-02')" class="ep-btn-primary flex-1 text-sm">Прийняти новий час</button><button ${dis} class="ep-btn-secondary px-3 text-sm">Скасувати</button></div>
             </div>` : `<div class="p-3 rounded-xl text-xs" style="background:var(--ep-subtle);color:var(--ep-text-sec)">Якщо майстер не відповість протягом 48 год, статус стане <b>expired</b>, і ви зможете створити тендер в 1 клік.</div>
             <button ${dis} onclick="navigateTo('C-12')" class="ep-btn-primary w-full text-sm">Позначити виконаним і оцінити</button>
@@ -1420,11 +1433,25 @@
         title: 'Стрічка відкритих тендерів', route: '/(specialist)/feed', deepLink: 'eposluga://specialist/feed',
         apis: ['search_open_tenders (SECURITY DEFINER, без order_private_details)'],
         events: ['tender_feed_viewed'],
-        wcag: ['Контраст ціни та району ≥ 4.5:1'],
+        wcag: ['Контраст ціни та району ≥ 4.5:1', 'Onboarding-підказки для нового виконавця'],
         edgeNote: 'Власні тендери користувача автоматично виключені зі стрічки; телефонів клієнтів немає',
         render(st) {
           if (st === 'loading') return genericLoading('Завантаження відкритих заявок поруч...');
-          if (st === 'empty') return `${mobileHeader('Стрічка заявок')}${genericEmpty('Нових заявок поки немає', 'Розширте радіус виїзду або додайте суміжні категорії.', 'Налаштувати зони', 'P-11')}${tabBar('specialist','P-02')}`;
+          if (st === 'empty') return `${mobileHeader('Стрічка заявок')}
+            <div class="flex-1 overflow-y-auto thin-scroll p-5 flex flex-col justify-center space-y-4">
+              <div class="text-center space-y-2">
+                <div class="w-16 h-16 mx-auto rounded-2xl flex items-center justify-center" style="background:var(--ep-primary-soft);color:var(--ep-primary)">${ico('briefcase', 28)}</div>
+                <h3 class="text-lg font-bold">Нових заявок поки немає</h3>
+                <p class="text-sm leading-relaxed" style="color:var(--ep-text-sec)">Підвищте шанси отримати перше замовлення — виконайте 3 швидкі кроки:</p>
+              </div>
+              <div class="space-y-2">
+                <button onclick="navigateTo('P-11')" class="ep-card w-full p-3 text-left flex items-center justify-between gap-2"><span class="text-sm font-semibold">1. Розширте радіус виїзду або додайте «Онлайн»</span><span style="color:var(--ep-primary)">→</span></button>
+                <button onclick="navigateTo('P-12')" class="ep-card w-full p-3 text-left flex items-center justify-between gap-2"><span class="text-sm font-semibold">2. Додайте 3+ фото робіт у портфоліо</span><span style="color:var(--ep-primary)">→</span></button>
+                <button onclick="navigateTo('P-13')" class="ep-card w-full p-3 text-left flex items-center justify-between gap-2"><span class="text-sm font-semibold">3. Пройдіть KYC для бейджа «Перевірений»</span><span style="color:var(--ep-primary)">→</span></button>
+              </div>
+              <button onclick="navigateTo('P-11')" class="ep-btn-primary w-full text-sm">Налаштувати зони й категорії</button>
+            </div>
+            ${tabBar('specialist','P-02')}`;
           if (st === 'error') return genericError('ERR_NETWORK', 'Не вдалося оновити стрічку тендерів.');
           const tenders = [
             { t:'Заміна змішувача на кухні', d:'Київ · Оболонський р-н', b:'800 – 1 400 ₴', c:'3 відгуки', ago:'12 хв', proposed:false },
@@ -1433,6 +1460,17 @@
           ];
           return `${mobileHeader('Стрічка заявок', null, '<span class="text-xs font-semibold" style="color:var(--ep-primary)">' + APP.city + ' · 20 км</span>')}
           <div class="p-3 flex-1 overflow-y-auto thin-scroll space-y-2.5">
+            ${!APP.p02TipDismissed && st === 'default' ? `<div class="ep-card p-3 space-y-2" style="background:var(--ep-primary-soft);border-color:var(--ep-primary)">
+              <div class="flex items-start justify-between gap-2">
+                <div class="text-xs font-bold" style="color:var(--ep-primary)">Порада для перших замовлень</div>
+                <button onclick="APP.p02TipDismissed=true;renderAll()" class="text-xs font-semibold px-1.5" style="color:var(--ep-primary)" aria-label="Сховати пораду">✕</button>
+              </div>
+              <div class="text-xs leading-snug" style="color:var(--ep-text)">Виконавці з 3+ фото в портфоліо та бейджем KYC отримують у 2–3× більше виборів у тендерах.</div>
+              <div class="flex gap-2">
+                <button onclick="navigateTo('P-12')" class="text-xs font-bold underline" style="color:var(--ep-primary)">Додати фото →</button>
+                <button onclick="navigateTo('P-13')" class="text-xs font-bold underline" style="color:var(--ep-verified)">Пройти KYC →</button>
+              </div>
+            </div>` : ''}
             ${st === 'edge' ? `<div class="p-2.5 rounded-xl text-xs" style="background:var(--ep-verified-soft);color:var(--ep-verified)">Захист PII: точна адреса і телефон клієнта приховані до вашого обрання.</div>` : ''}
             ${tenders.map(x => `<button onclick="navigateTo('P-03')" class="ep-card w-full p-3.5 text-left space-y-2">
               <div class="flex justify-between items-center"><span class="text-xs" style="color:var(--ep-text-muted)">${x.ago} тому · ${x.c}</span>${x.proposed ? pill('Ви відгукнулись', 'verified') : pill(x.b, 'primary')}</div>
@@ -1454,11 +1492,11 @@
           if (st === 'loading') return genericLoading('Завантаження деталей заявки...');
           if (st === 'error') return genericError('ERR_ORDER_NOT_OPEN', 'Замовник уже обрав виконавця або скасував заявку.');
           const dis = st === 'offline' || st === 'edge' ? 'disabled' : '';
-          return `${mobileHeader('Деталі заявки', 'P-02', '<button class="p-1.5" title="Поскаржитись">' + ico('dots', 18) + '</button>')}
+          return `${mobileHeader('Деталі заявки', 'P-02', '<button class="w-11 h-11 -mr-2 rounded-full flex items-center justify-center" aria-label="Поскаржитись" title="Поскаржитись">' + ico('dots', 18) + '</button>')}
           <div class="p-4 flex-1 overflow-y-auto thin-scroll space-y-3">
             <div class="flex justify-between items-center">${pill('Сантехніка · Виїзд', 'info')}<span class="font-bold text-sm" style="color:var(--ep-primary)">800 – 1 400 ₴</span></div>
             <div class="font-bold text-base">Заміна змішувача на кухні та перевірка сифона</div>
-            <p class="text-xs leading-relaxed" style="color:var(--ep-text-sec)">Потрібно демонтувати старий змішувач і встановити новий (вже куплений). Бажано завтра вранці.</p>
+            <p class="text-sm leading-relaxed" style="color:var(--ep-text-sec)">Потрібно демонтувати старий змішувач і встановити новий (вже куплений). Бажано завтра вранці.</p>
             <div class="grid grid-cols-2 gap-2">${photoThumb('Фото заявки 1 з 2')}${photoThumb('Фото заявки 2 з 2')}</div>
             <div class="ep-card p-3 space-y-1.5 text-xs">
               <div class="font-bold flex items-center gap-1.5">${ico('map', 14)} Київ, Оболонський район (~500 м)</div>
@@ -1476,20 +1514,29 @@
         title: 'Подача пропозиції (submit_proposal)', route: '/(specialist)/feed/[orderId]/propose', deepLink: 'eposluga://specialist/feed/{orderId}/propose',
         apis: ['submit_proposal (5/day/specialist)'],
         events: ['proposal_submitted(order_id, time_since_order_min, pricing_type)'],
-        wcag: ['Чітка валідація полів 10–1500 символів'],
+        wcag: ['Чітка валідація полів 10–1500 символів', 'Явне розрізнення типу ціни (фіксована / від / погодинно)'],
         edgeNote: 'Замовник обрав іншого під час заповнення → ERR_ORDER_NOT_OPEN з поверненням у стрічку',
         render(st) {
           if (st === 'loading') return genericLoading('Надсилання пропозиції...');
           if (st === 'error' || st === 'edge') return genericError(st==='edge' ? 'ERR_ORDER_NOT_OPEN' : 'ERR_RATE_LIMITED', st==='edge' ? 'Поки ви писали, замовник уже обрав виконавця. Поверніться до стрічки.' : 'Перевищено ліміт 5 пропозицій на добу.');
           const dis = st === 'offline' ? 'disabled' : '';
+          const pt = APP.proposalPricingType || 'fixed';
+          const pricePreview = pt === 'fixed' ? '950 ₴ (фінальна ціна за роботу)' : pt === 'from' ? 'від 950 ₴ (уточнюється після огляду)' : '950 ₴/год (погодинна оплата)';
           return `${mobileHeader('Ваша пропозиція', 'P-03')}
           <div class="p-4 flex-1 overflow-y-auto thin-scroll space-y-3.5">
-            <div class="p-3 rounded-xl text-xs" style="background:var(--ep-subtle)"><b>Заміна змішувача</b> · бюджет 800 – 1 400 ₴</div>
+            <div class="p-3 rounded-xl text-sm" style="background:var(--ep-subtle)"><b>Заміна змішувача</b> · бюджет 800 – 1 400 ₴</div>
+            <div class="space-y-1.5">
+              <label class="text-xs font-semibold">Формат ціни</label>
+              <div class="grid grid-cols-3 gap-1.5 text-xs font-semibold">
+                ${[['fixed','Фіксована'],['from','Від (орієнт.)'],['hourly','За годину']].map(([k,l]) => `<button onclick="APP.proposalPricingType='${k}';renderAll()" class="min-h-[44px] py-2 rounded-xl border" style="${pt===k ? 'background:var(--ep-primary-fill);color:#fff;border-color:var(--ep-primary-fill)' : 'background:var(--ep-surface);border-color:var(--ep-border)'}">${l}</button>`).join('')}
+              </div>
+              <div class="text-xs" style="color:var(--ep-text-sec)">Замовник побачить: <b>${pricePreview}</b></div>
+            </div>
             <div class="grid grid-cols-2 gap-2">
               <div class="space-y-1"><label class="text-xs font-semibold">Ваша ціна (₴)</label><input value="950" class="ep-input w-full h-11 px-3 text-sm font-bold" /></div>
-              <div class="space-y-1"><label class="text-xs font-semibold">Термін</label><input value="1.5 години" class="ep-input w-full h-11 px-3 text-xs" /></div>
+              <div class="space-y-1"><label class="text-xs font-semibold">Термін</label><input value="1.5 години" class="ep-input w-full h-11 px-3 text-sm" /></div>
             </div>
-            <div class="space-y-1"><label class="text-xs font-semibold">Повідомлення замовнику (10–1500 симв.)</label><textarea rows="4" class="ep-input w-full p-3 text-xs">Добрий день! Маю досвід 8 років, працюю акуратно. Весь інструмент із собою, можу бути завтра о 10:00.</textarea></div>
+            <div class="space-y-1"><label class="text-xs font-semibold">Повідомлення замовнику (10–1500 симв.)</label><textarea rows="4" class="ep-input w-full p-3 text-sm leading-relaxed">Добрий день! Маю досвід 8 років, працюю акуратно. Весь інструмент із собою, можу бути завтра о 10:00.</textarea></div>
             <button ${dis} onclick="navigateTo('P-05')" class="ep-btn-primary w-full text-sm">Надіслати пропозицію (безкоштовно в MVP)</button>
           </div>`;
         }

@@ -215,6 +215,12 @@ flowchart TD
 | `chat_message_sent` | `has_attachment`, `delivery_ms` | Активність і SLO чату |
 | `kyc_submitted` | `specialist_type`, `verification_method` | Конверсія у верифікованих майстрів |
 
+### 6.3. PII-маскування в PostHog Session Replay (ЗУ «Про захист персональних даних»)
+При використанні PostHog Session Replay (Expo Development Build / Expo Router Web / `apps/admin`) діють обов'язкові правила маскування за замовчуванням:
+- **Глобальний дефолт:** `maskAllTextInputs: true`, `maskAllSandboxedViews: true` (для React Native) та `maskAllInputs: true` (для Web).
+- **Явне виключення (`ph-no-capture` / `accessibilityLabel` blocklist):** усі компоненти, що відображають `phone`, `verification_requests.tax_id_private` (РНОКПП), `order_private_details` (точна адреса, домофон, телефон клієнта), прев'ю `kyc-documents` та вміст повідомлень `M-02`, ніколи не записуються у replay-кадри.
+- **Адмін-панель (`apps/admin`):** Session Replay **повністю вимкнений** на маршрутах `/kyc/*` та `/users/*`, щоб унеможливити потрапляння персональних документів у зовнішній сервіс аналітики.
+
 ---
 
 ## 7. Бюджет інфраструктури (Free → Pro → 10K → 100K MAU) і тригери апгрейду
