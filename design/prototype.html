@@ -1173,7 +1173,7 @@
               <div class="space-y-1"><label class="text-xs font-semibold">Інтервал</label><input value="Ранок 09–12" class="ep-input w-full h-11 px-3 text-sm" /></div>
             </div>
             <div class="space-y-1"><label class="text-xs font-semibold">Опис та фото (1 з 3 · ≤ 300 KB)</label><textarea rows="2" class="ep-input w-full p-2.5 text-sm leading-relaxed">Бойлер 80л, стіна цегляна, підведення є.</textarea></div>
-            <div class="p-3 rounded-xl text-xs flex items-start gap-2" style="background:var(--ep-accent-soft);color:var(--ep-accent)">${ico('clock', 15)}<span>Майстер має <b>48 год</b> на відповідь (нагадаємо через 24 год). Якщо не відповість — зможете перетворити запит у тендер в 1 клік.</span></div>
+            <div class="p-3 rounded-xl text-xs flex items-start gap-2" style="background:var(--ep-accent-soft);color:var(--ep-accent)">${ico('clock', 15)}<span><b>Бажаний час — це запит, а не миттєве бронювання.</b> Майстер підтвердить його або запропонує інший час протягом <b>48 год</b> (нагадаємо через 24 год). Якщо не відповість — зможете перетворити запит у тендер в 1 клік.</span></div>
             <button ${dis} onclick="navigateTo('C-10')" class="ep-btn-primary w-full text-sm">Надіслати запит майстру</button>
           </div>`;
         }
@@ -1276,7 +1276,7 @@
               <div class="text-sm" style="color:var(--ep-text-sec)">Коментар: «Завтра зайнятий на об'єкті, у четвер вільний».</div>
               <div class="p-2.5 rounded-xl text-xs" style="background:var(--ep-accent-soft);color:var(--ep-accent)">Підтвердьте або скасуйте до <b>${formatOffsetDate(2)}, 18:00</b> — інакше запит автоматично скасується (<code>expired</code>).</div>
               <div class="flex gap-2"><button ${dis} onclick="navigateTo('M-02')" class="ep-btn-primary flex-1 text-sm">Прийняти новий час</button><button ${dis} class="ep-btn-secondary px-3 text-sm">Скасувати</button></div>
-            </div>` : `<div class="p-3 rounded-xl text-xs" style="background:var(--ep-subtle);color:var(--ep-text-sec)">Якщо майстер не відповість протягом 48 год, статус стане <b>expired</b>, і ви зможете створити тендер в 1 клік.</div>
+            </div>` : `<div class="p-3 rounded-xl text-xs" style="background:var(--ep-subtle);color:var(--ep-text-sec)">Бажаний час — це запит: майстер підтвердить його або запропонує інший слот протягом 48 год. Якщо не відповість — статус стане <b>expired</b>, і ви зможете створити тендер в 1 клік.</div>
             <button ${dis} onclick="navigateTo('C-12')" class="ep-btn-primary w-full text-sm">Позначити виконаним і оцінити</button>
             <button ${dis} class="ep-btn-secondary w-full text-sm" style="color:var(--ep-danger)">Скасувати запит</button>`}
           </div>`;

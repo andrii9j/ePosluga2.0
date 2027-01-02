@@ -1,0 +1,31 @@
+{
+  "expo": {
+    "name": "ePosluga2.0",
+    "slug": "eposluga",
+    "scheme": "eposluga",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "locales": {
+      "uk": "./locales/uk.json"
+    },
+    "ios": {
+      "bundleIdentifier": "ua.eposluga.app",
+      "supportsTablet": false,
+      "infoPlist": {
+        "CFBundleDevelopmentRegion": "uk"
+      }
+    },
+    "android": {
+      "package": "ua.eposluga.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#1D4ED8"
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "plugins": ["expo-router"]
+  }
+}

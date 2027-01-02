@@ -1,0 +1,28 @@
+{
+  "name": "@eposluga/mobile",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "expo-router/entry",
+  "scripts": {
+    "dev": "expo start",
+    "web": "expo start --web",
+    "build": "tsc --noEmit",
+    "lint": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:a11y": "vitest run src/__tests__/a11y.test.ts"
+  },
+  "dependencies": {
+    "@eposluga/shared": "workspace:*",
+    "@supabase/supabase-js": "^2.49.4",
+    "@tanstack/react-query": "^5.71.1",
+    "react": "^19.0.0",
+    "react-native": "^0.79.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.12",
+    "typescript": "^5.8.2",
+    "vitest": "^3.1.1"
+  }
+}
